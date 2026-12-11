@@ -1,0 +1,34 @@
+/* Shiki dark mode styles. A colour swatch keeps the background and contrast
+   foreground the transformer wrote, inline with Comark or as a generated
+   class with the content pipeline. */
+html.dark .shiki span[style*="--shiki-dark"]:not(.shiki-color-highlight) {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* Shiki icon highlight transformer styles */
+.shiki-icon-highlight {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
+  margin-right: 0.125em;
+  background-color: var(--ui-text-highlighted);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-image: var(--shiki-icon-url);
+  mask-image: var(--shiki-icon-url);
+}
+
+/* Container background styling for dark & light mode */
+html.dark pre.shiki {
+  background-color: #0f172a !important;
+}
+
+html:not(.dark) pre.shiki {
+  background-color: #f8fafc !important;
+}

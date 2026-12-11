@@ -1,0 +1,23 @@
+node_modules
+dist
+.output
+.nuxt
+.flare
+.wrangler
+*.local
+.env
+.DS_Store
+/.data
+/playground/.data
+
+# Internal dev planning artifacts
+.agents/
+.docs/
+
+.void
+playground/.void
+.vitest/
+
+.kiro/commit_msg.txt  
+/.kiro
+/docs/.data

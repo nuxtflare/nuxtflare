@@ -1,0 +1,276 @@
+{
+  "name": "nuxtflare",
+  "version": "0.1.1",
+  "description": "Zero-config Cloudflare Edge Platform for Nuxt",
+  "keywords": [
+    "analytics-engine",
+    "cloudflare",
+    "cloudflare-workers",
+    "d1",
+    "drizzle",
+    "edge",
+    "hyperdrive",
+    "kv",
+    "nuxt",
+    "nuxt-module",
+    "queues",
+    "r2",
+    "vectorize",
+    "workers-ai"
+  ],
+  "homepage": "https://github.com/nuxtflare/nuxtflare",
+  "bugs": {
+    "url": "https://github.com/nuxtflare/nuxtflare/issues"
+  },
+  "license": "MIT",
+  "author": "NuxtFlare",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nuxtflare/nuxtflare.git"
+  },
+  "bin": {
+    "nf": "dist/cli/index.mjs",
+    "nuxtflare": "dist/cli/index.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/module.mjs",
+  "types": "./dist/module.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/module.d.ts",
+      "import": "./dist/module.mjs"
+    },
+    "./server": {
+      "types": "./dist/runtime/server.d.ts",
+      "import": "./dist/runtime/server.mjs"
+    },
+    "./runtime": {
+      "types": "./dist/runtime/index.d.ts",
+      "import": "./dist/runtime/index.mjs"
+    },
+    "./fate": {
+      "types": "./dist/fate/index.d.ts",
+      "import": "./dist/fate/index.mjs"
+    },
+    "./auth": {
+      "types": "./dist/runtime/auth.d.ts",
+      "import": "./dist/runtime/auth.mjs"
+    },
+    "./comments": {
+      "types": "./dist/runtime/comments.d.ts",
+      "import": "./dist/runtime/comments.mjs"
+    },
+    "./comments/server": {
+      "types": "./dist/runtime/comments-server.d.ts",
+      "import": "./dist/runtime/comments-server.mjs"
+    },
+    "./realtime": {
+      "types": "./dist/runtime/realtime.d.ts",
+      "import": "./dist/runtime/realtime.mjs"
+    },
+    "./realtime/server": {
+      "types": "./dist/runtime/realtime-server.d.ts",
+      "import": "./dist/runtime/realtime-server.mjs"
+    },
+    "./storage": {
+      "types": "./dist/runtime/storage.d.ts",
+      "import": "./dist/runtime/storage.mjs"
+    },
+    "./storage/server": {
+      "types": "./dist/runtime/storage-server.d.ts",
+      "import": "./dist/runtime/storage-server.mjs"
+    },
+    "./notifications": {
+      "types": "./dist/runtime/server/utils/notifications.d.ts",
+      "import": "./dist/runtime/server/utils/notifications.mjs"
+    },
+    "./vapid": {
+      "types": "./dist/runtime/server/utils/vapid.d.ts",
+      "import": "./dist/runtime/server/utils/vapid.mjs"
+    },
+    "./test-utils": {
+      "types": "./dist/runtime/test-utils.d.ts",
+      "import": "./dist/runtime/test-utils.mjs"
+    },
+    "./workflows": {
+      "types": "./dist/runtime/workflows.d.ts",
+      "import": "./dist/runtime/workflows.mjs"
+    },
+    "./durable-object": {
+      "types": "./dist/runtime/durable-object.d.ts",
+      "import": "./dist/runtime/durable-object.mjs"
+    },
+    "./mcp": {
+      "types": "./dist/runtime/mcp.d.ts",
+      "import": "./dist/runtime/mcp.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "unbuild && vpx tsc --emitDeclarationOnly --declaration --declarationMap false --outDir dist --project tsconfig.json",
+    "dev": "nuxt dev playground",
+    "dev:build": "nuxt build playground",
+    "dev:prepare": "nuxt prepare playground",
+    "docs:build": "nuxt build docs",
+    "docs:deploy": "node ./dist/cli/index.mjs deploy docs",
+    "docs:deploy:no-build": "node ./dist/cli/index.mjs deploy docs --no-build",
+    "docs:dev": "nuxt dev docs",
+    "docs:generate": "nuxt generate docs",
+    "docs:prepare": "nuxt prepare docs",
+    "qp": "node ./dist/cli/index.mjs",
+    "test": "vp test run",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@nuxt/kit": "npm:@nuxt/kit-nightly@^5.0.0-2612091624-72164ce",
+    "citty": "^0.2.2",
+    "defu": "^6.1.7",
+    "giget": "^3.3.1",
+    "nypm": "^0.6.12",
+    "pathe": "^2.0.3",
+    "wrangler": "4.172.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/puppeteer": "2.0.1",
+    "@comark/vue": "0.10.0",
+    "@nuxt/schema": "npm:@nuxt/schema-nightly@5.0.0-2611041456-7ae6258",
+    "@nuxt/ui": "^4.13.1",
+    "@simplewebauthn/server": "14.2.0",
+    "@tiptap/core": "3.35.2",
+    "@tiptap/extension-table": "3.35.2",
+    "@tiptap/extension-table-cell": "3.35.2",
+    "@tiptap/extension-table-header": "3.35.2",
+    "@tiptap/extension-table-row": "3.35.2",
+    "@tiptap/extension-text-align": "3.35.2",
+    "@tiptap/pm": "3.35.2",
+    "@tiptap/starter-kit": "3.35.2",
+    "@tiptap/vue-3": "3.35.2",
+    "@types/node": "^26.6.11",
+    "@typescript/typescript6": "^6.0.2",
+    "comark": "0.10.0",
+    "drizzle-kit": "1.0.0-rc.6",
+    "drizzle-orm": "1.0.0-rc.6",
+    "drizzle-seed": "1.0.0-rc.5",
+    "h3": "^2.0.8",
+    "nitro": "3.0.261103-rc",
+    "nuxt": "npm:nuxt-nightly@^5.0.0-2612091624-72164ce",
+    "postgres": "^4.3.0",
+    "shiki": "^4.6.1",
+    "typescript": "^7.0.2",
+    "unbuild": "^3.6.1",
+    "vite-plus": "catalog:",
+    "vue": "^3.5.47",
+    "vue-sfc-transformer": "^0.3.6",
+    "vue-tsc": "^3.4.1",
+    "yaml": "^2.9.1"
+  },
+  "peerDependencies": {
+    "@cloudflare/puppeteer": ">=2.0.0",
+    "@comark/vue": ">=0.9.0",
+    "@nkzw/fate": ">=2.0.0",
+    "@nuxt/ui": ">=4.0.0",
+    "@simplewebauthn/server": ">=14.0.0",
+    "@tiptap/core": ">=3.0.0",
+    "@tiptap/extension-table": ">=3.0.0",
+    "@tiptap/extension-table-cell": ">=3.0.0",
+    "@tiptap/extension-table-header": ">=3.0.0",
+    "@tiptap/extension-table-row": ">=3.0.0",
+    "@tiptap/extension-text-align": ">=3.0.0",
+    "@tiptap/pm": ">=3.0.0",
+    "@tiptap/starter-kit": ">=3.0.0",
+    "@tiptap/vue-3": ">=3.0.0",
+    "comark": ">=0.9.0",
+    "drizzle-kit": ">=1.0.0-rc.1",
+    "drizzle-orm": ">=1.0.0-rc.1",
+    "drizzle-seed": ">=1.0.0-rc.1",
+    "mysql2": ">=3.0.0",
+    "postgres": ">=3.0.0",
+    "shiki": ">=4.0.0",
+    "vue-fate": ">=2.0.0",
+    "yaml": ">=2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@cloudflare/puppeteer": {
+      "optional": true
+    },
+    "@comark/vue": {
+      "optional": true
+    },
+    "@nkzw/fate": {
+      "optional": true
+    },
+    "@nuxt/ui": {
+      "optional": true
+    },
+    "@simplewebauthn/server": {
+      "optional": true
+    },
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/extension-table": {
+      "optional": true
+    },
+    "@tiptap/extension-table-cell": {
+      "optional": true
+    },
+    "@tiptap/extension-table-header": {
+      "optional": true
+    },
+    "@tiptap/extension-table-row": {
+      "optional": true
+    },
+    "@tiptap/extension-text-align": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "@tiptap/vue-3": {
+      "optional": true
+    },
+    "comark": {
+      "optional": true
+    },
+    "drizzle-kit": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "drizzle-seed": {
+      "optional": true
+    },
+    "mysql2": {
+      "optional": true
+    },
+    "postgres": {
+      "optional": true
+    },
+    "shiki": {
+      "optional": true
+    },
+    "vue-fate": {
+      "optional": true
+    },
+    "yaml": {
+      "optional": true
+    }
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "ignore"
+    }
+  }
+}

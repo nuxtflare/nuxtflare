@@ -1,0 +1,32 @@
+{
+  "name": "nuxtflare-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "deploy": "node ../dist/cli/index.mjs deploy",
+    "deploy:no-build": "node ../dist/cli/index.mjs deploy --no-build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "nf": "node ../dist/cli/index.mjs",
+    "postinstall": "nuxt prepare",
+    "prepare": "vp config",
+    "preview": "nuxt preview"
+  },
+  "dependencies": {
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/ui": "^4.13.1",
+    "nuxt": "npm:nuxt-nightly@^5.0.0-2612091624-72164ce",
+    "nuxtflare": "workspace:*",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.165",
+    "@iconify-json/simple-icons": "^1.2.106",
+    "@iconify-json/vscode-icons": "^1.2.105",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

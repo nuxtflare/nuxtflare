@@ -1,0 +1,24 @@
+export default {}
+export const schema = {}
+export const user = undefined
+export const session = undefined
+export const account = undefined
+export const verification = undefined
+export const twoFactor = undefined
+export const passkey = undefined
+export const organization = undefined
+export const member = undefined
+export const invitation = undefined
+export const users = undefined
+export const sessions = undefined
+export const accounts = undefined
+export const verifications = undefined
+export const authenticators = undefined
+export const organizations = undefined
+export const members = undefined
+export const invitations = undefined
+export const auditLog = undefined
+export const auditLogs = undefined
+export const audit_logs = undefined
+export type AuditLog = Record<string, unknown>
+export type NewAuditLog = Record<string, unknown>

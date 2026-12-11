@@ -1,0 +1,102 @@
+packages:
+  - "."
+  - "playground"
+  - "docs"
+
+allowBuilds:
+  esbuild: true
+  "@parcel/watcher": true
+  workerd: true
+  vue-demi: true
+
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vite-plus: 1.10.0
+
+minimumReleaseAgeExclude:
+  - nuxt-auth-utils@0.5.33
+  - "@shikijs/core@4.6.0"
+  - "@shikijs/engine-javascript@4.6.0"
+  - "@shikijs/engine-oniguruma@4.6.0"
+  - "@shikijs/langs@4.6.0"
+  - "@shikijs/primitive@4.6.0"
+  - "@shikijs/themes@4.6.0"
+  - "@shikijs/types@4.6.0"
+  - shiki@4.6.0
+  - "@nuxt/kit-nightly@5.0.0-2611041456-7ae6258 || 5.0.0-2611092254-8b7f263"
+  - "@nuxt/nitro-server-nightly@5.0.0-2611041456-7ae6258 ||
+    5.0.0-2611092254-8b7f263"
+  - "@nuxt/schema-nightly@5.0.0-2611041456-7ae6258 || 5.0.0-2611092254-8b7f263
+    || 5.0.0-2611231856-770be4a"
+  - "@nuxt/vite-builder-nightly@5.0.0-2611041456-7ae6258 ||
+    5.0.0-2611092254-8b7f263"
+  - "@nuxt/vite-server-nightly@5.0.0-2611041456-7ae6258 ||
+    5.0.0-2611092254-8b7f263 || 5.0.0-2611231856-770be4a"
+  - nitro@3.0.261103-rc
+  - nuxt-nightly@5.0.0-2611041456-7ae6258 || 5.0.0-2611092254-8b7f263
+  - "@voidzero-dev/vite-plus-core@1.5.0 || 1.6.0 || 8.3.8000 || 8.3.8001"
+  - "@voidzero-dev/vite-plus-darwin-arm64@1.5.0 || 1.6.0 || 1.7.0 || 1.8.0"
+  - "@voidzero-dev/vite-plus-darwin-x64@1.5.0 || 1.6.0 || 1.7.0 || 1.8.0"
+  - "@voidzero-dev/vite-plus-linux-arm64-gnu@1.5.0 || 1.6.0 || 1.7.0 || 1.8.0"
+  - "@voidzero-dev/vite-plus-linux-arm64-musl@1.5.0 || 1.6.0 || 1.7.0 || 1.8.0"
+  - "@voidzero-dev/vite-plus-linux-x64-gnu@1.5.0 || 1.6.0 || 1.7.0 || 1.8.0"
+  - "@voidzero-dev/vite-plus-linux-x64-musl@1.5.0 || 1.6.0 || 1.7.0 || 1.8.0"
+  - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.5.0 || 1.6.0 || 1.7.0 || 1.8.0"
+  - "@voidzero-dev/vite-plus-win32-x64-msvc@1.5.0 || 1.6.0 || 1.7.0 || 1.8.0"
+  - vite-plus@1.5.0 || 1.6.0 || 1.7.0 || 1.8.0
+  - "@iconify-json/lucide@1.2.153"
+  - "@iconify-json/simple-icons@1.2.102"
+  - "@iconify-json/vscode-icons@1.2.97"
+  - "@comark/nuxt@0.9.1"
+  - "@comark/vue@0.9.1"
+  - comark@0.9.1
+  - miniflare@5.20261110.0-beta || 5.20261127.1-beta
+  - wrangler@4.160.0 || 4.169.1
+  - "@tiptap/core@3.35.1"
+  - "@tiptap/extension-blockquote@3.35.1"
+  - "@tiptap/extension-bold@3.35.1"
+  - "@tiptap/extension-bubble-menu@3.35.1"
+  - "@tiptap/extension-bullet-list@3.35.1"
+  - "@tiptap/extension-code-block@3.35.1"
+  - "@tiptap/extension-code@3.35.1"
+  - "@tiptap/extension-document@3.35.1"
+  - "@tiptap/extension-dropcursor@3.35.1"
+  - "@tiptap/extension-floating-menu@3.35.1"
+  - "@tiptap/extension-gapcursor@3.35.1"
+  - "@tiptap/extension-hard-break@3.35.1"
+  - "@tiptap/extension-heading@3.35.1"
+  - "@tiptap/extension-horizontal-rule@3.35.1"
+  - "@tiptap/extension-italic@3.35.1"
+  - "@tiptap/extension-link@3.35.1"
+  - "@tiptap/extension-list-item@3.35.1"
+  - "@tiptap/extension-list-keymap@3.35.1"
+  - "@tiptap/extension-list@3.35.1"
+  - "@tiptap/extension-ordered-list@3.35.1"
+  - "@tiptap/extension-paragraph@3.35.1"
+  - "@tiptap/extension-strike@3.35.1"
+  - "@tiptap/extension-table-cell@3.35.1"
+  - "@tiptap/extension-table-header@3.35.1"
+  - "@tiptap/extension-table-row@3.35.1"
+  - "@tiptap/extension-table@3.35.1"
+  - "@tiptap/extension-text-align@3.35.1"
+  - "@tiptap/extension-text@3.35.1"
+  - "@tiptap/extension-underline@3.35.1"
+  - "@tiptap/extensions@3.35.1"
+  - "@tiptap/pm@3.35.1"
+  - "@tiptap/starter-kit@3.35.1"
+  - "@tiptap/vue-3@3.35.1"
+  - "@cloudflare/workers-utils@0.59.0"
+
+overrides:
+  vite@*: "catalog:"
+  typescript@*: "5.9.2"
+
+permissions:
+  comark:
+    skills: true
+  drizzle-kit:
+    skills: true
+
+skills:
+  dirs:
+    - .agents/skills

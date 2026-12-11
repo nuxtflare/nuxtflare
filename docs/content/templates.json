@@ -1,0 +1,195 @@
+{
+  "title": "Templates — NuxtFlare",
+  "description": "Production-ready starters and boilerplates built with NuxtFlare on Cloudflare Workers.",
+  "hero": {
+    "badge": "Templates",
+    "title": "Start fast, ship faster",
+    "description": "Official boilerplates and starters running on Cloudflare Workers with zero configuration."
+  },
+  "items": [
+    {
+      "title": "Starter",
+      "slug": "starter",
+      "description": "Official minimal starter for Nuxt 5 on Cloudflare Workers. Preconfigured with Nuxt UI and Vite+ for instant development.",
+      "icon": "i-lucide-layout-template",
+      "tags": ["Official", "Minimal"],
+      "features": [
+        {
+          "title": "Nuxt 5",
+          "icon": "i-lucide-box"
+        },
+        {
+          "title": "Nuxt UI",
+          "icon": "i-lucide-layout"
+        },
+        {
+          "title": "Vite+ (vp / vpr)",
+          "icon": "i-lucide-zap"
+        },
+        {
+          "title": "Tailwind CSS",
+          "icon": "i-lucide-palette"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Preview",
+          "to": "https://starter.nuxtflare.workers.dev/",
+          "target": "_blank",
+          "icon": "i-lucide-eye",
+          "color": "neutral",
+          "variant": "subtle"
+        },
+        {
+          "label": "Use Template",
+          "to": "https://github.com/nuxtflare/starter",
+          "target": "_blank",
+          "icon": "i-lucide-github",
+          "color": "neutral",
+          "variant": "solid"
+        }
+      ]
+    },
+    {
+      "title": "Links",
+      "slug": "links",
+      "description": "Edge link-in-bio and link management template with full CRUD, click tracking, and instant KV reads. Powered by Cloudflare KV and Nuxt 5.",
+      "icon": "i-lucide-link-2",
+      "tags": ["Official", "Cloudflare KV"],
+      "features": [
+        {
+          "title": "Nuxt 5",
+          "icon": "i-lucide-box"
+        },
+        {
+          "title": "Nuxt UI",
+          "icon": "i-lucide-layout"
+        },
+        {
+          "title": "Cloudflare KV",
+          "icon": "i-lucide-zap"
+        },
+        {
+          "title": "Click Tracking",
+          "icon": "i-lucide-mouse-pointer-click"
+        },
+        {
+          "title": "Bio Preview",
+          "icon": "i-lucide-smartphone"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Preview",
+          "to": "https://links.nuxtflare.workers.dev/",
+          "target": "_blank",
+          "icon": "i-lucide-eye",
+          "color": "neutral",
+          "variant": "subtle"
+        },
+        {
+          "label": "Use Template",
+          "to": "https://github.com/nuxtflare/links",
+          "target": "_blank",
+          "icon": "i-lucide-github",
+          "color": "neutral",
+          "variant": "solid"
+        }
+      ]
+    },
+    {
+      "title": "Feed",
+      "slug": "feed",
+      "description": "Edge developer news feed with per-category caching, Stale-While-Revalidate, semantic tag invalidation, and a live cache inspector. Powered by Cloudflare Cache and KV.",
+      "icon": "i-lucide-rss",
+      "tags": ["Official", "Cloudflare Cache"],
+      "features": [
+        {
+          "title": "Nuxt 5",
+          "icon": "i-lucide-box"
+        },
+        {
+          "title": "Nuxt UI",
+          "icon": "i-lucide-layout"
+        },
+        {
+          "title": "Edge Cache",
+          "icon": "i-lucide-zap"
+        },
+        {
+          "title": "SWR",
+          "icon": "i-lucide-refresh-cw"
+        },
+        {
+          "title": "Tag Invalidation",
+          "icon": "i-lucide-tag"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Preview",
+          "to": "https://feed.nuxtflare.workers.dev/",
+          "target": "_blank",
+          "icon": "i-lucide-eye",
+          "color": "neutral",
+          "variant": "subtle"
+        },
+        {
+          "label": "Use Template",
+          "to": "https://github.com/nuxtflare/feed",
+          "target": "_blank",
+          "icon": "i-lucide-github",
+          "color": "neutral",
+          "variant": "solid"
+        }
+      ]
+    },
+    {
+      "title": "Gallery",
+      "slug": "gallery",
+      "description": "Edge image gallery template with upload, delete, and instant R2 reads. Powered by Cloudflare R2 and Nuxt 5.",
+      "icon": "i-lucide-image",
+      "tags": ["Official", "Cloudflare R2"],
+      "features": [
+        {
+          "title": "Nuxt 5",
+          "icon": "i-lucide-box"
+        },
+        {
+          "title": "Nuxt UI",
+          "icon": "i-lucide-layout"
+        },
+        {
+          "title": "Cloudflare R2",
+          "icon": "i-lucide-hard-drive"
+        },
+        {
+          "title": "Image Upload",
+          "icon": "i-lucide-upload"
+        },
+        {
+          "title": "CRUD",
+          "icon": "i-lucide-table-2"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Preview",
+          "to": "https://gallery.nuxtflare.workers.dev/",
+          "target": "_blank",
+          "icon": "i-lucide-eye",
+          "color": "neutral",
+          "variant": "subtle"
+        },
+        {
+          "label": "Use Template",
+          "to": "https://github.com/nuxtflare/gallery",
+          "target": "_blank",
+          "icon": "i-lucide-github",
+          "color": "neutral",
+          "variant": "solid"
+        }
+      ]
+    }
+  ]
+}

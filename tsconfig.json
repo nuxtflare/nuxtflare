@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "strict": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "rootDir": "src",
+    "paths": {
+      "nuxtflare/runtime": ["./src/runtime/index.ts"],
+      "#flare/schema": ["./src/runtime/server/utils/schema-fallback.ts"],
+      "#flare/queue-consumer": ["./src/runtime/server/utils/queue-fallback.ts"],
+      "#flare/agents-registry": ["./src/runtime/server/utils/agents-registry-fallback.ts"],
+      "#flare/tools-registry": ["./src/runtime/server/utils/agents-registry-fallback.ts"],
+      "#flare/db/schema": ["./src/runtime/server/utils/schema-fallback.ts"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["dist", "playground", "node_modules", "src/cli", "src/runtime/app/pages/devtools"]
+}
