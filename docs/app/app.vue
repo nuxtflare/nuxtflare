@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const siteUrl = "https://nuxtflare.workers.dev"
+const siteUrl = "https://nuxtflare.mrkaashee.workers.dev"
 
 useHead({
   titleTemplate: (titleChunk) => {

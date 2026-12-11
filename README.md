@@ -7,7 +7,7 @@
 
 **NuxtFlare** bridges Nuxt 5+ and Cloudflare Workers into a zero-config developer experience: automatic `wrangler.json` generation, typed auto-imports, file-based edge primitives, Drizzle ORM schema discovery, and full-stack feature layers.
 
-Documentation: [https://nuxtflare.workers.dev](https://nuxtflare.workers.dev)
+Documentation: [https://nuxtflare.mrkaashee.workers.dev](https://nuxtflare.mrkaashee.workers.dev)
 
 ---
 

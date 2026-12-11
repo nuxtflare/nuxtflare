@@ -46,7 +46,7 @@ withDefaults(
       <div class="flex flex-wrap items-center justify-center gap-4">
         <UButton
           label="Documentation"
-          to="https://nuxtflare.workers.dev/docs"
+          to="https://nuxtflare.mrkaashee.workers.dev/docs"
           target="_blank"
           size="lg"
           color="primary"
