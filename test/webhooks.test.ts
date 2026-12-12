@@ -27,13 +27,15 @@ describe("Outbound Webhooks", () => {
     const signed = await signWebhookPayload(rawBody, secret, nowSec)
     expect(signed.header).toMatch(/^t=1700000000,v1=[a-f0-9]{64}$/)
 
-    expect(await verifyOutboundWebhookSignature(rawBody, signed.header, secret, { nowSec })).toBe(true)
-    expect(await verifyOutboundWebhookSignature(rawBody, signed.header, "wrong_secret", { nowSec })).toBe(
-      false,
+    expect(await verifyOutboundWebhookSignature(rawBody, signed.header, secret, { nowSec })).toBe(
+      true,
     )
-    expect(await verifyOutboundWebhookSignature(`${rawBody} `, signed.header, secret, { nowSec })).toBe(
-      false,
-    )
+    expect(
+      await verifyOutboundWebhookSignature(rawBody, signed.header, "wrong_secret", { nowSec }),
+    ).toBe(false)
+    expect(
+      await verifyOutboundWebhookSignature(`${rawBody} `, signed.header, secret, { nowSec }),
+    ).toBe(false)
     expect(
       await verifyOutboundWebhookSignature(rawBody, signed.header, secret, {
         nowSec: nowSec + 301,
@@ -66,9 +68,14 @@ describe("Outbound Webhooks", () => {
     expect(headers["X-Flare-Delivery"]).toBe("wh_delivery_1")
     expect(headers["X-Flare-Signature"]).toMatch(/^t=1700000000,v1=[a-f0-9]{64}$/)
     expect(
-      await verifyOutboundWebhookSignature(String(init.body), headers["X-Flare-Signature"]!, "whsec_123", {
-        nowSec: 1_700_000_000,
-      }),
+      await verifyOutboundWebhookSignature(
+        String(init.body),
+        headers["X-Flare-Signature"]!,
+        "whsec_123",
+        {
+          nowSec: 1_700_000_000,
+        },
+      ),
     ).toBe(true)
   })
 
