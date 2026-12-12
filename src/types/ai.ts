@@ -29,11 +29,59 @@ export interface AgentContext {
   setAlarm: (timestamp: number | Date) => Promise<void>
 }
 
+export type AgentCapabilityMode = "read" | "write"
+
+export interface AgentCapability {
+  /** Unique capability identifier (e.g. `"kv"`, `"blob"`, `"db"`, `"browser"`). */
+  id: string
+  /** Permission mode scoped for this agent. @default "read" */
+  mode: AgentCapabilityMode
+  /** Optional prefix or table allowlist scoping what this capability can access. */
+  scope?: string[] | string
+  /** Tools automatically exposed to the agent by this capability. */
+  tools: Record<string, AgentTool>
+}
+
+export interface AgentBudget {
+  /** Maximum autonomous tool-execution steps per run. */
+  maxSteps?: number
+  /** Maximum total tokens (prompt + completion) allowed per run. */
+  maxTotalTokens?: number
+  /** Maximum output/completion tokens allowed per run. */
+  maxOutputTokens?: number
+}
+
+export interface AgentChannel {
+  /** Bot/channel provider reusing NuxtFlare's signature verifiers. */
+  provider: BotProvider
+  /** Optional event filter list (e.g. `["pull_request.opened"]`). */
+  events?: string[]
+  /** Optional environment variable name holding the webhook signing secret. */
+  secretEnv?: string
+  /** Optional custom channel event handler. */
+  handler?: (ctx: BotContext) => Promise<any> | any
+}
+
+export type AgentAuthRule =
+  | boolean
+  | string
+  | string[]
+  | ((event: any) => boolean | Promise<boolean>)
+
 export interface AgentDefinition {
   name: string
+  description?: string
   model?: string
   system?: string
   tools?: Record<string, AgentTool> | AgentTool[]
+  /** Per-agent auth / role / predicate guard. */
+  auth?: AgentAuthRule
+  /** Per-run step and token budget limits. */
+  budget?: AgentBudget
+  /** Scoped read/write capability bundles (e.g. `kvCapability({ mode: "read" })`). */
+  capabilities?: AgentCapability[]
+  /** Declarative inbound channels (e.g. `{ github: githubChannel(...) }`). */
+  channels?: Record<string, AgentChannel>
   maxSteps?: number
   maxTokens?: number
   temperature?: number
