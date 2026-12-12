@@ -11,8 +11,8 @@ import type {
 } from "../../../types/studio"
 import type { UploadedFile } from "../composables/storage"
 import { dataUrlToFile, downloadStudioFile, useStudioUpload } from "../composables/studio"
-import QDropZone from "./QDropZone.vue"
-import QImageCropper from "./QImageCropper.vue"
+import FlareDropZone from "./FlareDropZone.vue"
+import FlareImgCropper from "./FlareImgCropper.vue"
 
 const props = withDefaults(
   defineProps<{
@@ -61,7 +61,7 @@ onMounted(() => {
 
 const internalSrc = ref(props.src)
 const activeTool = defineModel<StudioTool>("activeTool", { default: "none" })
-const cropperRef = ref<InstanceType<typeof QImageCropper>>()
+const cropperRef = ref<InstanceType<typeof FlareImgCropper>>()
 
 watch(
   () => props.src,
@@ -180,7 +180,7 @@ defineExpose({
     </template>
 
     <template v-else-if="!internalSrc">
-      <QDropZone
+      <FlareDropZone
         :accept="accept"
         :disabled="disabled"
         @load="onDropLoad"
@@ -189,7 +189,7 @@ defineExpose({
     </template>
 
     <template v-else-if="isCropping">
-      <QImageCropper
+      <FlareImgCropper
         ref="cropperRef"
         :src="internalSrc"
         :crop="normalizedCrop"

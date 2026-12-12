@@ -3,12 +3,12 @@ import type { StudioCropResult } from "../../../src/types/studio"
 
 const activeTab = ref("studio")
 const tabs = [
-  { label: "QImageStudio", value: "studio", icon: "i-lucide-wand-sparkles" },
-  { label: "QImageCropper", value: "cropper", icon: "i-lucide-crop" },
-  { label: "QDropZone", value: "dropzone", icon: "i-lucide-upload" },
+  { label: "FlareImgStudio", value: "studio", icon: "i-lucide-wand-sparkles" },
+  { label: "FlareImgCropper", value: "cropper", icon: "i-lucide-crop" },
+  { label: "FlareDropZone", value: "dropzone", icon: "i-lucide-upload" },
 ]
 
-// ── 1. QImageStudio ──
+// ── 1. FlareImgStudio ──
 const studioSrc = ref("")
 const lastStudioResult = ref<StudioCropResult | null>(null)
 const lastUploadedUrl = ref("")
@@ -18,7 +18,7 @@ function logStudio(msg: string) {
   studioLogs.value.unshift(`[${new Date().toLocaleTimeString()}] ${msg}`)
 }
 
-// ── 2. QImageCropper standalone ──
+// ── 2. FlareImgCropper standalone ──
 const sampleSvg =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -44,7 +44,7 @@ function onCropperApply(result: StudioCropResult) {
   logStudio(`Cropper applied (${result.outWidth}x${result.outHeight})`)
 }
 
-// ── 3. QDropZone standalone ──
+// ── 3. FlareDropZone standalone ──
 const dropPreview = ref("")
 const dropLogs = ref<string[]>([])
 function onDropLoad(dataUrl: string) {
@@ -58,18 +58,18 @@ function onDropLoad(dataUrl: string) {
 <template>
   <PlaygroundPanel
     title="Studio Components"
-    description="Interactive playground for <QImageStudio>, <QImageCropper>, and <QDropZone>."
+    description="Interactive playground for <FlareImgStudio>, <FlareImgCropper>, and <FlareDropZone>."
     icon="i-lucide-wand-sparkles"
   >
     <div class="space-y-6">
       <UTabs v-model="activeTab" :items="tabs" />
 
-      <!-- Tab 1: QImageStudio -->
+      <!-- Tab 1: FlareImgStudio -->
       <UCard v-if="activeTab === 'studio'">
         <template #header>
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="font-semibold">Composite &lt;QImageStudio&gt;</h3>
+              <h3 class="font-semibold">Composite &lt;FlareImgStudio&gt;</h3>
               <p class="text-xs text-muted">
                 Drop/paste/URL → Crop → Preview → Download or Upload to NuxtFlare Blob
               </p>
@@ -79,7 +79,7 @@ function onDropLoad(dataUrl: string) {
         </template>
 
         <div class="grid gap-6 lg:grid-cols-2">
-          <QImageStudio
+          <FlareImgStudio
             v-model:src="studioSrc"
             :crop="{
               presets: [
@@ -114,7 +114,7 @@ function onDropLoad(dataUrl: string) {
               class="rounded-lg border border-default bg-muted/40 p-3 text-xs font-mono min-h-40 max-h-64 overflow-y-auto space-y-1"
             >
               <div v-if="!studioLogs.length" class="text-muted">
-                Interact with QImageStudio to see events...
+                Interact with FlareImgStudio to see events...
               </div>
               <div v-for="(entry, i) in studioLogs" :key="i">{{ entry }}</div>
             </div>
@@ -125,12 +125,12 @@ function onDropLoad(dataUrl: string) {
         </div>
       </UCard>
 
-      <!-- Tab 2: QImageCropper -->
+      <!-- Tab 2: FlareImgCropper -->
       <UCard v-else-if="activeTab === 'cropper'">
         <template #header>
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-semibold">Standalone &lt;QImageCropper&gt;</h3>
+              <h3 class="font-semibold">Standalone &lt;FlareImgCropper&gt;</h3>
               <p class="text-xs text-muted">
                 Canvas cropper with aspect presets, wheel zoom, rotation, and shape toggle
               </p>
@@ -156,7 +156,7 @@ function onDropLoad(dataUrl: string) {
 
         <div class="grid gap-6 lg:grid-cols-2">
           <div class="h-96">
-            <QImageCropper
+            <FlareImgCropper
               :src="cropperSrc"
               :crop="{
                 shape: cropShape,
@@ -190,11 +190,11 @@ function onDropLoad(dataUrl: string) {
         </div>
       </UCard>
 
-      <!-- Tab 3: QDropZone -->
+      <!-- Tab 3: FlareDropZone -->
       <UCard v-else>
         <template #header>
           <div>
-            <h3 class="font-semibold">Standalone &lt;QDropZone&gt;</h3>
+            <h3 class="font-semibold">Standalone &lt;FlareDropZone&gt;</h3>
             <p class="text-xs text-muted">
               Drag & drop, paste, file picker, and URL loader with maxSize validation
             </p>
@@ -202,7 +202,7 @@ function onDropLoad(dataUrl: string) {
         </template>
 
         <div class="grid gap-6 lg:grid-cols-2">
-          <QDropZone
+          <FlareDropZone
             :max-size="5 * 1024 * 1024"
             @load="onDropLoad"
             @error="(msg) => dropLogs.unshift(`Error: ${msg}`)"

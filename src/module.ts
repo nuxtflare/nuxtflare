@@ -328,7 +328,7 @@ const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
 
     // Built-in Components (Available even with zero services enabled)
     addComponent({
-      name: "QWelcome",
+      name: "FlareWelcome",
       filePath: resolver.resolve("./runtime/app/components/FlareWelcome.vue"),
     })
 

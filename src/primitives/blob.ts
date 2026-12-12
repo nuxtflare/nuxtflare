@@ -174,11 +174,11 @@ export async function setupBlob(
     ])
 
     addComponent({
-      name: "QImg",
-      filePath: resolver.resolve("./runtime/app/components/QImg"),
+      name: "FlareImg",
+      filePath: resolver.resolve("./runtime/app/components/FlareImg"),
     })
 
-    // ── Nuxt UI zero-config QImg integration ──────────────────────────────
+    // ── Nuxt UI zero-config FlareImg integration ──────────────────────────────
     const blobUiEnabled = blobConfig.ui !== false
     if (blobUiEnabled && hasNuxtModule("@nuxt/ui")) {
       const blobExplicitlyConfigured = !!(
@@ -188,7 +188,7 @@ export async function setupBlob(
       )
       if (blobExplicitlyConfigured) {
         nuxt.options.alias["#build/ui-image-component"] = resolver.resolve(
-          "./runtime/app/components/QImg",
+          "./runtime/app/components/FlareImg",
         )
       }
     }

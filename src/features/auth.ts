@@ -454,17 +454,17 @@ export async function setupAuth(
       },
     ])
 
-    // Auto-import headless helpers: <QSignedIn>, <QSignedOut>, <QAuthState>
+    // Auto-import headless helpers: <FlareSignedIn>, <FlareSignedOut>, <FlareAuthState>
     addComponent({
-      name: "QAuthState",
+      name: "FlareAuthState",
       filePath: resolver.resolve("./runtime/app/components/AuthState.vue"),
     })
     addComponent({
-      name: "QSignedIn",
+      name: "FlareSignedIn",
       filePath: resolver.resolve("./runtime/app/components/SignedIn"),
     })
     addComponent({
-      name: "QSignedOut",
+      name: "FlareSignedOut",
       filePath: resolver.resolve("./runtime/app/components/SignedOut"),
     })
   }

@@ -316,9 +316,9 @@ export interface FlareOptions {
     | Record<string, boolean | BlobOptions | { binding?: string; bucket?: string }>
 
   /**
-   * Enable NuxtFlare Media Studio tools (`<QDropZone>`, `<QImageCropper>`, `<QImageStudio>`,
-   * `useStudioUpload()`). Zero-dependency, SSR-safe media upload, cropping, and optimization
-   * components wired to NuxtFlare Blob.
+   * Enable NuxtFlare Media Studio tools (`<FlareDropZone>`, `<FlareImgCropper>`,
+   * `<FlareImgStudio>`, `useStudioUpload()`). Zero-dependency, SSR-safe media upload, cropping, and
+   * optimization components wired to NuxtFlare Blob.
    *
    * @default false
    */

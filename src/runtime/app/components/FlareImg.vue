@@ -4,7 +4,7 @@ import { computed } from "vue"
 import { getOptimizedImageUrl } from "../composables/storage"
 
 /**
- * `<QImg>` — Renders static `public/` assets, external URLs, or optimized images stored in
+ * `<FlareImg>` — Renders static `public/` assets, external URLs, or optimized images stored in
  * NuxtFlare R2 blob storage. Supports named presets, on-the-fly resizing, format conversion, and
  * responsive srcset generation.
  */

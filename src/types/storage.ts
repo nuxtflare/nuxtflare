@@ -105,7 +105,7 @@ export interface StorageOptions {
   }
 
   /**
-   * Automatically integrate `<QImg>` with Nuxt UI components (`<UAvatar>`, `<UCard>`, etc.) so
+   * Automatically integrate `<FlareImg>` with Nuxt UI components (`<UAvatar>`, `<UCard>`, etc.) so
    * their `src` props resolve R2 storage keys without custom slots via
    * `#build/ui-image-component`.
    *
@@ -116,7 +116,7 @@ export interface StorageOptions {
   ui?: boolean
 
   /**
-   * Force-alias Nuxt UI's image slot (`#build/ui-image-component`) to `<QImg>` even when no
+   * Force-alias Nuxt UI's image slot (`#build/ui-image-component`) to `<FlareImg>` even when no
    * explicit `binding` or `cdnUrl` is configured.
    *
    * Ignored when `ui` is `false`.

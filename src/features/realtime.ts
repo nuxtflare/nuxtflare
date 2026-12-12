@@ -105,9 +105,9 @@ export async function setupRealtime(
       },
     ])
 
-    // 4. Register Headless Multiplayer Layer: <QRealtimeCursors>
+    // 4. Register Headless Multiplayer Layer: <FlareRealtimeCursors>
     addComponent({
-      name: "QRealtimeCursors",
+      name: "FlareRealtimeCursors",
       filePath: resolver.resolve("./runtime/app/components/RealtimeCursors"),
     })
 

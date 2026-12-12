@@ -51,7 +51,7 @@ const quickLinks = [
     desc: "Interactive component playgrounds for Studio media tools",
     items: [
       {
-        name: "Studio (<QImageStudio>, <QImageCropper>, <QDropZone>)",
+        name: "Studio (<FlareImgStudio>, <FlareImgCropper>, <FlareDropZone>)",
         to: "/components/studio",
         desc: "Drag & drop, canvas cropping, aspect presets, round avatars, and NuxtFlare Blob uploads",
       },

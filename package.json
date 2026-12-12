@@ -1,6 +1,6 @@
 {
   "name": "nuxtflare",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Zero-config Cloudflare Edge Platform for Nuxt",
   "keywords": [
     "analytics-engine",

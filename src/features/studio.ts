@@ -34,16 +34,16 @@ export async function setupStudio(
 
   if (imageEnabled) {
     addComponent({
-      name: "QDropZone",
-      filePath: resolver.resolve("./runtime/app/components/QDropZone"),
+      name: "FlareDropZone",
+      filePath: resolver.resolve("./runtime/app/components/FlareDropZone"),
     })
     addComponent({
-      name: "QImageCropper",
-      filePath: resolver.resolve("./runtime/app/components/QImageCropper"),
+      name: "FlareImgCropper",
+      filePath: resolver.resolve("./runtime/app/components/FlareImgCropper"),
     })
     addComponent({
-      name: "QImageStudio",
-      filePath: resolver.resolve("./runtime/app/components/QImageStudio"),
+      name: "FlareImgStudio",
+      filePath: resolver.resolve("./runtime/app/components/FlareImgStudio"),
     })
   }
 }

@@ -71,7 +71,10 @@ export interface StudioExportConfig {
 }
 
 export interface StudioImageOptions {
-  /** Enable image studio components (<QDropZone>, <QImageCropper>, <QImageStudio>). Default: true */
+  /**
+   * Enable image studio components (<FlareDropZone>, <FlareImgCropper>, <FlareImgStudio>). Default:
+   * true
+   */
   enabled?: boolean
   /** Default export format. Default: 'image/webp' */
   defaultFormat?: "image/jpeg" | "image/png" | "image/webp"
