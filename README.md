@@ -2,7 +2,7 @@
 
 > The Zero-Config Edge Platform for Nuxt 5+ & Cloudflare.
 
-[![npm version](https://img.shields.io/npm/v/flare.svg)](https://www.npmjs.com/package/flare)
+[![npm version](https://img.shields.io/npm/v/nuxtflare.svg)](https://www.npmjs.com/package/nuxtflare)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 **NuxtFlare** bridges Nuxt 5+ and Cloudflare Workers into a zero-config developer experience: automatic `wrangler.json` generation, typed auto-imports, file-based edge primitives, Drizzle ORM schema discovery, and full-stack feature layers.
@@ -33,7 +33,6 @@ Documentation: [https://nuxtflare.mrkaashee.workers.dev](https://nuxtflare.mrkaa
 - **Bots (`bots`)**: Zero-config webhook bot handlers (`server/bots/`) for Discord, Slack, Telegram, GitHub, and custom platforms.
 - **Auth (`auth`)**: Edge authentication on D1 & KV featuring email/OTP/magic-link passwordless login, OAuth, WebAuthn passkeys, enterprise SSO (SAML & OIDC), 2FA/TOTP, organizations, impersonation, RBAC, and API tokens.
 - **Comments (`comments`)**: Threaded discussions with materialized path hierarchy, reactions, reporting, adult-content and flood moderation, batch moderation APIs, and `<QComments />`.
-- **Payments (`payments`)**: Checkout, customer portals, usage metering, and verified webhooks for **Stripe**, **Paddle**, and **Polar**.
 - **Mail & Notifications (`mail`, `notifications`)**: Suppression/bounce management, one-click unsubscribe, in-app notification feeds, and Web Push (VAPID via Web Crypto).
 - **Realtime (`realtime`)**: WebSockets, room broadcasts, state sync, and presence powered by Durable Objects.
 - **Multi-Tenancy (`multitenant`)**: Tenant subdomains, custom domains via Cloudflare for SaaS, and SSL verification.
@@ -78,14 +77,7 @@ export default defineNuxtConfig({
         action: "reject", // "reject" | "quarantine"
       },
     },
-    payments: true,
     notifications: true,
-
-    // Optional Table Naming
-    tablePrefix: "app_",
-    tables: {
-      user: "accounts",
-    },
   },
 })
 ```
@@ -153,7 +145,6 @@ export default defineEventHandler(async (event) => {
 | `#flare/server`                                             | Server runtime utilities & Cloudflare binding helpers                      |
 | `#flare/auth`                                               | Auth server/client utilities                                               |
 | `#flare/comments` / `#flare/comments/server`                | Comments composables & server moderation utilities                         |
-| `#flare/payments`                                           | Stripe, Paddle & Polar billing helpers                                     |
 | `#flare/realtime` / `#flare/realtime/server`                | Realtime client composables & room helpers                                 |
 | `#flare/storage` / `#flare/storage/server`                  | R2 & resumable upload helpers                                              |
 | `#flare/notifications` / `#flare/vapid`                     | Notification & Web Push VAPID utilities                                    |
