@@ -25,14 +25,6 @@ const page = {
       ],
       actions: [
         {
-          label: "Preview",
-          to: "https://starter.nuxtflare.workers.dev/",
-          target: "_blank",
-          icon: "i-lucide-eye",
-          color: "neutral" as const,
-          variant: "subtle" as const,
-        },
-        {
           label: "Use Template",
           to: "https://github.com/nuxtflare/starter",
           target: "_blank",

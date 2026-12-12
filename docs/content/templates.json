@@ -33,14 +33,6 @@
       ],
       "actions": [
         {
-          "label": "Preview",
-          "to": "https://starter.nuxtflare.workers.dev/",
-          "target": "_blank",
-          "icon": "i-lucide-eye",
-          "color": "neutral",
-          "variant": "subtle"
-        },
-        {
           "label": "Use Template",
           "to": "https://github.com/nuxtflare/starter",
           "target": "_blank",
@@ -79,14 +71,6 @@
         }
       ],
       "actions": [
-        {
-          "label": "Preview",
-          "to": "https://links.nuxtflare.workers.dev/",
-          "target": "_blank",
-          "icon": "i-lucide-eye",
-          "color": "neutral",
-          "variant": "subtle"
-        },
         {
           "label": "Use Template",
           "to": "https://github.com/nuxtflare/links",
@@ -127,14 +111,6 @@
       ],
       "actions": [
         {
-          "label": "Preview",
-          "to": "https://feed.nuxtflare.workers.dev/",
-          "target": "_blank",
-          "icon": "i-lucide-eye",
-          "color": "neutral",
-          "variant": "subtle"
-        },
-        {
           "label": "Use Template",
           "to": "https://github.com/nuxtflare/feed",
           "target": "_blank",
@@ -173,14 +149,6 @@
         }
       ],
       "actions": [
-        {
-          "label": "Preview",
-          "to": "https://gallery.nuxtflare.workers.dev/",
-          "target": "_blank",
-          "icon": "i-lucide-eye",
-          "color": "neutral",
-          "variant": "subtle"
-        },
         {
           "label": "Use Template",
           "to": "https://github.com/nuxtflare/gallery",
