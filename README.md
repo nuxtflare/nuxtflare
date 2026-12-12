@@ -32,7 +32,7 @@ Documentation: [https://nuxtflare.mrkaashee.workers.dev](https://nuxtflare.mrkaa
 - **AI Agents & MCP (`agents`, `mcp`)**: File-based stateful agents (`server/agents/`), global tool registry (`server/tools/`), and zero-config MCP servers (`server/mcp/`).
 - **Bots (`bots`)**: Zero-config webhook bot handlers (`server/bots/`) for Discord, Slack, Telegram, GitHub, and custom platforms.
 - **Auth (`auth`)**: Edge authentication on D1 & KV featuring email/OTP/magic-link passwordless login, OAuth, WebAuthn passkeys, enterprise SSO (SAML & OIDC), 2FA/TOTP, organizations, impersonation, RBAC, and API tokens.
-- **Comments (`comments`)**: Threaded discussions with materialized path hierarchy, reactions, reporting, adult-content and flood moderation, batch moderation APIs, and `<QComments />`.
+- **Comments (`comments`)**: Threaded discussions with materialized path hierarchy, reactions, reporting, adult-content and flood moderation, batch moderation APIs, and `<FlareComments />`.
 - **Mail & Notifications (`mail`, `notifications`)**: Suppression/bounce management, one-click unsubscribe, in-app notification feeds, and Web Push (VAPID via Web Crypto).
 - **Realtime (`realtime`)**: WebSockets, room broadcasts, state sync, and presence powered by Durable Objects.
 - **Multi-Tenancy (`multitenant`)**: Tenant subdomains, custom domains via Cloudflare for SaaS, and SSL verification.
@@ -86,7 +86,7 @@ export default defineNuxtConfig({
 
 ## Usage Examples
 
-### 1. Turnkey Threaded Comments (`<QComments />`)
+### 1. Turnkey Threaded Comments (`<FlareComments />`)
 
 ```vue [pages/posts/[slug].vue]
 <script setup lang="ts">
@@ -96,7 +96,7 @@ const route = useRoute()
 <template>
   <article>
     <h1>My Post</h1>
-    <QComments :target-urn="`urn:blog:${route.params.slug}`" />
+    <FlareComments :target-urn="`urn:blog:${route.params.slug}`" />
   </article>
 </template>
 ```
