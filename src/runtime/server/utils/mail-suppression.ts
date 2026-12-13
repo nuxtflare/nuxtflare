@@ -27,36 +27,6 @@ function getDevSoftBounceStore(): Map<string, { count: number; lastAt: number }>
   >())
 }
 
-// ---------------------------------------------------------------------------
-// D1 Schema Helper
-// ---------------------------------------------------------------------------
-
-let _tableEnsured = false
-
-export async function ensureMailSuppressionsTable(db: any): Promise<void> {
-  if (_tableEnsured || !db) return
-  try {
-    await db
-      .prepare(
-        `CREATE TABLE IF NOT EXISTS mail_suppression (
-          id TEXT PRIMARY KEY,
-          email TEXT NOT NULL UNIQUE,
-          reason TEXT NOT NULL,
-          type TEXT NOT NULL,
-          source TEXT,
-          metadata_json TEXT,
-          created_at INTEGER NOT NULL,
-          updated_at INTEGER NOT NULL
-        )`,
-      )
-      .run()
-    _tableEnsured = true
-  } catch {
-    // Non-fatal if table already exists or dev mock
-    _tableEnsured = true
-  }
-}
-
 import { getSessionSecret } from "./config"
 
 // ---------------------------------------------------------------------------
@@ -241,7 +211,6 @@ export async function suppressEmail(
   try {
     const db = getD1Binding("DB", event)
     if (db && typeof db.prepare === "function") {
-      await ensureMailSuppressionsTable(db)
       await db
         .prepare(
           `INSERT INTO mail_suppression (id, email, reason, type, source, metadata_json, created_at, updated_at)
@@ -328,7 +297,6 @@ export async function isEmailSuppressed(
   try {
     const db = getD1Binding("DB", event)
     if (db && typeof db.prepare === "function") {
-      await ensureMailSuppressionsTable(db)
       const row = await db
         .prepare(
           `SELECT id, email, reason, type, source, metadata_json, created_at, updated_at
@@ -385,7 +353,6 @@ export async function unsuppressEmail(event: RequestEvent, email: string): Promi
   try {
     const db = getD1Binding("DB", event)
     if (db && typeof db.prepare === "function") {
-      await ensureMailSuppressionsTable(db)
       const res = await db
         .prepare(`DELETE FROM mail_suppression WHERE email = ?`)
         .bind(cleanEmail)
@@ -424,8 +391,6 @@ export async function listSuppressedEmails(
   try {
     const db = getD1Binding("DB", event)
     if (db && typeof db.prepare === "function") {
-      await ensureMailSuppressionsTable(db)
-
       let whereClause = "WHERE 1=1"
       const params: any[] = []
 

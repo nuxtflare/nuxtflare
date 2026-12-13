@@ -10,7 +10,7 @@ import { getAuthContext } from "./context"
 import { nanoid } from "./crypto"
 import { assertRateLimit } from "./ratelimit"
 import { escapeHtml } from "./string"
-import { resolveTableName, resolveIndexName } from "./table-names"
+import { resolveTableName } from "./table-names"
 import { getTenant } from "./tenant"
 import { requireTurnstile } from "./turnstile"
 import { validateTargetUrn } from "./urn"
@@ -287,83 +287,12 @@ export function buildPath(parentPath: string, siblingIndex: number): string {
 // â”€â”€â”€ DDL â€” ensure tables exist (once per isolate) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 /** Module-level promise so DDL runs at most once per Worker isolate lifetime. */
-let _ensureCommentsTablesPromise: Promise<void> | null = null
 
 /**
  * Creates all three comments tables if they do not already exist. Uses a module-level promise cache
  * so the 10+ SQL statements only execute once per Worker isolate â€” subsequent calls are free
  * no-ops.
  */
-export async function ensureCommentsTables(event?: RequestEvent): Promise<void> {
-  if (_ensureCommentsTablesPromise) return _ensureCommentsTablesPromise
-
-  const db = getD1(event)
-  const t = getTable(event)
-  const rt = getReportsTable(event)
-  const rxt = getReactionsTable(event)
-
-  _ensureCommentsTablesPromise = db
-    .batch([
-      db.prepare(`CREATE TABLE IF NOT EXISTS ${t} (
-        id TEXT PRIMARY KEY,
-        target_urn TEXT NOT NULL,
-        tenant_id TEXT,
-        parent_id TEXT,
-        path TEXT NOT NULL DEFAULT '/',
-        depth INTEGER NOT NULL DEFAULT 0,
-        author_id TEXT,
-        author_name TEXT NOT NULL,
-        author_email TEXT,
-        author_avatar TEXT,
-        author_ip TEXT,
-        content TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT 'pending',
-        deleted_at INTEGER,
-        report_count INTEGER NOT NULL DEFAULT 0,
-        reaction_counts TEXT NOT NULL DEFAULT '{}',
-        metadata_json TEXT NOT NULL DEFAULT '{}',
-        created_at INTEGER NOT NULL,
-        updated_at INTEGER NOT NULL
-      )`),
-      db.prepare(
-        `CREATE INDEX IF NOT EXISTS ${resolveIndexName(t, "target")} ON ${t}(target_urn, status, created_at DESC)`,
-      ),
-      db.prepare(`CREATE INDEX IF NOT EXISTS ${resolveIndexName(t, "parent")} ON ${t}(parent_id)`),
-      db.prepare(`CREATE INDEX IF NOT EXISTS ${resolveIndexName(t, "path")} ON ${t}(path)`),
-      db.prepare(`CREATE INDEX IF NOT EXISTS ${resolveIndexName(t, "tenant")} ON ${t}(tenant_id)`),
-      db.prepare(`CREATE INDEX IF NOT EXISTS ${resolveIndexName(t, "author")} ON ${t}(author_id)`),
-      db.prepare(`CREATE TABLE IF NOT EXISTS ${rt} (
-        id TEXT PRIMARY KEY,
-        comment_id TEXT NOT NULL,
-        reporter_ip TEXT,
-        reporter_user_id TEXT,
-        reason TEXT NOT NULL,
-        note TEXT,
-        created_at INTEGER NOT NULL
-      )`),
-      db.prepare(
-        `CREATE INDEX IF NOT EXISTS ${resolveIndexName(rt, "comment")} ON ${rt}(comment_id)`,
-      ),
-      db.prepare(`CREATE TABLE IF NOT EXISTS ${rxt} (
-        id TEXT PRIMARY KEY,
-        comment_id TEXT NOT NULL,
-        user_id TEXT,
-        ip TEXT,
-        reaction TEXT NOT NULL,
-        created_at INTEGER NOT NULL
-      )`),
-      db.prepare(
-        `CREATE INDEX IF NOT EXISTS ${resolveIndexName(rxt, "comment")} ON ${rxt}(comment_id)`,
-      ),
-    ])
-    .then(() => void 0)
-    .catch((err) => {
-      _ensureCommentsTablesPromise = null
-      throw err
-    })
-
-  return _ensureCommentsTablesPromise
-}
 
 // â”€â”€â”€ Query â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 

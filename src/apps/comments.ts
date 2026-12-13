@@ -1,4 +1,4 @@
-import { addServerImports, addImports, addNitroPlugin } from "@nuxt/kit"
+import { addServerImports, addImports } from "@nuxt/kit"
 import type { createResolver, useLogger } from "@nuxt/kit"
 import type { Nuxt } from "@nuxt/schema"
 
@@ -115,7 +115,5 @@ export async function setupComments(
         from: resolver.resolve("./runtime/server/utils/comments"),
       },
     ])
-
-    addNitroPlugin(resolver.resolve("./runtime/server/plugins/comments"))
   }
 }

@@ -148,51 +148,6 @@ export function matchPermission(
   return false
 }
 
-let _ensureRbacTablesPromise: Promise<void> | null = null
-
-/** Ensures `role` and `user_permission` tables exist in D1. */
-export async function ensureRbacTables(d1?: any, event?: RequestEvent): Promise<void> {
-  const db = d1 ?? getD1Binding("DB", event)
-  if (!db) return
-  if (_ensureRbacTablesPromise) return _ensureRbacTablesPromise
-
-  const roleTbl = resolveTableName("role", event)
-  const userPermTbl = resolveTableName("user_permission", event)
-
-  const p = db
-    .batch([
-      db.prepare(`
-        CREATE TABLE IF NOT EXISTS ${roleTbl} (
-          id TEXT PRIMARY KEY,
-          name TEXT NOT NULL,
-          description TEXT,
-          permissions_json TEXT NOT NULL DEFAULT '[]',
-          is_system INTEGER NOT NULL DEFAULT 0,
-          created_at INTEGER NOT NULL,
-          updated_at INTEGER NOT NULL
-        )
-      `),
-      db.prepare(`
-        CREATE TABLE IF NOT EXISTS ${userPermTbl} (
-          user_id TEXT PRIMARY KEY,
-          extra_roles_json TEXT NOT NULL DEFAULT '[]',
-          allow_json TEXT NOT NULL DEFAULT '[]',
-          deny_json TEXT NOT NULL DEFAULT '[]',
-          updated_by TEXT,
-          updated_at INTEGER NOT NULL
-        )
-      `),
-    ])
-    .then(() => undefined)
-    .catch((err: any) => {
-      _ensureRbacTablesPromise = null
-      throw err
-    })
-
-  _ensureRbacTablesPromise = p
-  return p
-}
-
 async function getRoleMap(event?: RequestEvent): Promise<Map<string, RoleDefinition>> {
   if (_rolesCache && _rolesCache.expiresAt > Date.now()) {
     return _rolesCache.map
@@ -437,7 +392,6 @@ export async function upsertRole(
       message: "D1 database binding is required to save roles.",
     })
   }
-  await ensureRbacTables(db, event)
 
   const roleTbl = resolveTableName("role", event)
   const now = Date.now()
@@ -489,7 +443,6 @@ export async function deleteRole(event: RequestEvent, roleId: string): Promise<{
 
   const db = getD1Binding("DB", event)
   if (!db) return { reset: false }
-  await ensureRbacTables(db, event)
 
   const roleTbl = resolveTableName("role", event)
   await db.prepare(`DELETE FROM ${roleTbl} WHERE id = ?`).bind(cleanId).run()
@@ -541,7 +494,6 @@ export async function setUserPermissions(
       message: "D1 database binding is required to save user permissions.",
     })
   }
-  await ensureRbacTables(db, event)
 
   const userPermTbl = resolveTableName("user_permission", event)
   const now = Date.now()

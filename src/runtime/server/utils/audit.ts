@@ -2,7 +2,7 @@ import { getRequestHeader, getRequestIP, type RequestEvent } from "nuxt/server"
 
 import { getD1Binding } from "../../db"
 import { getAuthSession } from "./auth/session"
-import { resolveTableName, resolveIndexName } from "./table-names"
+import { resolveTableName } from "./table-names"
 
 function getD1(event?: RequestEvent) {
   const bindingName = (globalThis as any).process?.env?.FLARE_DEFAULT_DB_BINDING || "DB"
@@ -39,59 +39,6 @@ export interface QueryAuditLogsOptions {
   targetId?: string
 }
 
-let ensureAuditTablesPromise: Promise<void> | null = null
-
-/** Ensures the audit_log table and indexes exist in D1. */
-export async function ensureAuditTables(d1: any, event?: RequestEvent): Promise<void> {
-  if (!ensureAuditTablesPromise) {
-    ensureAuditTablesPromise = (async () => {
-      const tbl = auditLogTbl(event)
-      await d1.batch([
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${tbl} (
-            id TEXT PRIMARY KEY,
-            user_id TEXT,
-            action TEXT NOT NULL,
-            target_type TEXT,
-            target_id TEXT,
-            details TEXT,
-            ip_address TEXT,
-            user_agent TEXT,
-            created_at INTEGER NOT NULL DEFAULT (unixepoch() * 1000),
-            updated_at INTEGER NOT NULL DEFAULT (unixepoch() * 1000)
-          )
-        `),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(tbl, "user_id")} ON ${tbl}(user_id)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(tbl, "action")} ON ${tbl}(action)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(tbl, "target")} ON ${tbl}(target_type, target_id)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(tbl, "created_at")} ON ${tbl}(created_at)`,
-        ),
-      ])
-
-      const columns = [
-        `ALTER TABLE ${tbl} ADD COLUMN ip_address TEXT`,
-        `ALTER TABLE ${tbl} ADD COLUMN user_agent TEXT`,
-      ]
-      for (const sql of columns) {
-        try {
-          await d1.prepare(sql).run()
-        } catch {}
-      }
-    })().catch((err) => {
-      ensureAuditTablesPromise = null
-      throw err
-    })
-  }
-  return ensureAuditTablesPromise
-}
-
 /**
  * Record an audit log event. Automatically resolves the actor `userId`, IP, and user-agent if a
  * RequestEvent is passed.
@@ -104,8 +51,6 @@ export async function logAuditEvent(
   if (!d1) {
     return data
   }
-
-  await ensureAuditTables(d1)
 
   const id = data.id || crypto.randomUUID()
   let userId = data.userId
@@ -198,8 +143,6 @@ export async function queryAuditLogs(
 ): Promise<{ logs: any[]; total: number }> {
   const d1 = getD1(event)
   if (!d1) return { logs: [], total: 0 }
-
-  await ensureAuditTables(d1)
 
   const limit = Math.min(Math.max(Number(opts.limit) || 50, 1), 200)
   const offset = Math.max(Number(opts.offset) || 0, 0)
