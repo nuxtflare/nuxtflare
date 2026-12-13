@@ -10,7 +10,6 @@ import type { AnalyticsOptions } from "./analytics"
 import type { AuthOptions, EmailOptions } from "./auth"
 import type { CacheOptions } from "./cache"
 import type { CommentsOptions } from "./comments"
-import type { ConsoleOptions } from "./console"
 import type { DbOptions } from "./db"
 import type { MailOptions } from "./email"
 import type { JobsOptions } from "./jobs"
@@ -441,14 +440,6 @@ export interface FlareOptions {
    * @default false
    */
   comments?: boolean | CommentsOptions
-
-  /**
-   * Website-injected `/console` staff & operations workspace plumbing (RBAC guards, composables,
-   * and nav builder).
-   *
-   * @default false
-   */
-  console?: boolean | ConsoleOptions
 }
 
 export type ModuleOptions = FlareOptions

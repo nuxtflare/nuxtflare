@@ -132,7 +132,6 @@ export async function setupAliases(
       "./runtime/hyperdrive",
       "./runtime/browser",
       "./runtime/service",
-      "./runtime/server/utils/console",
       "./runtime/realtime-server",
       "./runtime/comments-server",
       "./runtime/workflows",

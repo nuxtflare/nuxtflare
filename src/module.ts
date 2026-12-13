@@ -54,7 +54,6 @@ import { setupWrangler } from "./core/wrangler"
 import { setupAgents } from "./features/agents"
 import { setupAuth } from "./features/auth"
 import { setupBots } from "./features/bots"
-import { setupConsole } from "./features/console"
 // Features
 import { setupFate } from "./features/fate"
 import { setupMail } from "./features/mail"
@@ -122,7 +121,6 @@ const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
     notifications: false,
     notify: false,
     comments: false,
-    console: false,
     fate: false,
     tablePrefix: false,
   },
@@ -407,8 +405,6 @@ const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
     const siteConfig = await setupSite(options, nuxt, resolver, logger)
     await setupPwa(options, nuxt, resolver, logger, siteConfig)
     await setupNotifications(options, nuxt, resolver, logger)
-    await setupConsole(options, nuxt, resolver, logger)
-
     // ── Apps ──
     await setupComments(options, nuxt, resolver, logger)
 
