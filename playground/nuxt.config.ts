@@ -48,7 +48,6 @@ export default defineNuxtConfig({
         logout: "/login",
       },
     },
-    console: true,
     images: true,
     versionMetadata: true,
     comments: true,
