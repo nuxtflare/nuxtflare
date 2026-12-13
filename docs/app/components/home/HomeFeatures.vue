@@ -1,175 +1,137 @@
 <script setup lang="ts">
-const groups = [
+const features = [
   {
-    label: "Database",
     icon: "i-lucide-database",
     color: "text-info",
-    features: [
-      { name: "D1 SQLite (Drizzle ORM)", icon: "i-lucide-database" },
-      { name: "Auto Migrations", icon: "i-lucide-git-branch" },
-      { name: "Schema Diffing", icon: "i-lucide-diff" },
-      { name: "Seed & Reset CLI", icon: "i-lucide-terminal" },
-      { name: "Hyperdrive (Postgres)", icon: "i-lucide-gauge" },
-      { name: "Zod Validation", icon: "i-lucide-shield-check" },
-    ],
+    bg: "bg-info/10",
+    name: "Database",
+    description:
+      "D1 SQLite with Drizzle ORM, auto-migrations, schema diffing, and Hyperdrive for Postgres.",
   },
   {
-    label: "Auth",
     icon: "i-lucide-lock",
     color: "text-primary",
-    features: [
-      { name: "Email & Password", icon: "i-lucide-mail" },
-      { name: "Passkeys (WebAuthn)", icon: "i-lucide-fingerprint" },
-      { name: "OAuth (GitHub, Google…)", icon: "i-lucide-link" },
-      { name: "TOTP 2FA", icon: "i-lucide-shield" },
-      { name: "RBAC & Permissions", icon: "i-lucide-users" },
-      { name: "Organizations & Teams", icon: "i-lucide-building-2" },
-      { name: "Impersonation", icon: "i-lucide-user-round-cog" },
-      { name: "Passwordless Magic Link", icon: "i-lucide-wand-sparkles" },
-      { name: "Sealed Edge Sessions", icon: "i-lucide-cookie" },
-    ],
+    bg: "bg-primary/10",
+    name: "Auth",
+    description:
+      "Passkeys, OAuth, 2FA, RBAC, organizations, and sealed edge sessions — no Clerk, no extra bill.",
   },
   {
-    label: "Storage",
     icon: "i-lucide-hard-drive",
     color: "text-warning",
-    features: [
-      { name: "R2 Blob ($0 Egress)", icon: "i-lucide-hard-drive" },
-      { name: "Workers KV", icon: "i-lucide-zap" },
-      { name: "Edge Cache (SWR)", icon: "i-lucide-refresh-cw" },
-      { name: "Signed Upload URLs", icon: "i-lucide-upload" },
-      { name: "Image Transforms", icon: "i-lucide-image" },
-    ],
+    bg: "bg-warning/10",
+    name: "Storage",
+    description:
+      "R2 blob storage with $0 egress, Workers KV, edge cache with SWR, and signed upload URLs.",
   },
   {
-    label: "Realtime",
     icon: "i-lucide-radio",
     color: "text-success",
-    features: [
-      { name: "WebSocket Rooms", icon: "i-lucide-radio" },
-      { name: "Presence & Cursors", icon: "i-lucide-mouse-pointer-2" },
-      { name: "DO Hibernation", icon: "i-lucide-moon" },
-      { name: "Server-Sent Events", icon: "i-lucide-activity" },
-      { name: "Broadcast API", icon: "i-lucide-megaphone" },
-    ],
+    bg: "bg-success/10",
+    name: "Realtime",
+    description:
+      "WebSocket rooms, presence, and live cursors backed by Durable Objects with free hibernation.",
   },
   {
-    label: "AI & Agents",
     icon: "i-lucide-bot",
     color: "text-secondary",
-    features: [
-      { name: "Stateful DO Agents", icon: "i-lucide-bot" },
-      { name: "Workers AI (LLMs)", icon: "i-lucide-cpu" },
-      { name: "Vectorize (RAG)", icon: "i-lucide-layers" },
-      { name: "Streaming Chat (useAgentChat)", icon: "i-lucide-message-square" },
-      { name: "MCP Servers", icon: "i-lucide-plug" },
-      { name: "AI Gateway", icon: "i-lucide-network" },
-      { name: "Bots & Webhooks", icon: "i-lucide-webhook" },
-    ],
+    bg: "bg-secondary/10",
+    name: "AI & Agents",
+    description:
+      "Stateful streaming agents with Workers AI, Vectorize RAG, MCP servers, and AI Gateway.",
   },
   {
-    label: "Background Work",
     icon: "i-lucide-workflow",
     color: "text-orange-400",
-    features: [
-      { name: "Cloudflare Queues", icon: "i-lucide-layers" },
-      { name: "Durable Workflows", icon: "i-lucide-git-pull-request" },
-      { name: "Cron Triggers", icon: "i-lucide-clock" },
-      { name: "Background Jobs", icon: "i-lucide-play-circle" },
-    ],
+    bg: "bg-orange-400/10",
+    name: "Background Work",
+    description:
+      "Cloudflare Queues, durable multi-step Workflows, Cron triggers, and background jobs.",
   },
   {
-    label: "Email",
     icon: "i-lucide-mail",
     color: "text-pink-400",
-    features: [
-      { name: "Transactional Email", icon: "i-lucide-send" },
-      { name: "Vue & Markdown Templates", icon: "i-lucide-file-text" },
-      { name: "Inbound Email Handlers", icon: "i-lucide-inbox" },
-      { name: "Dev Mailbox Preview", icon: "i-lucide-eye" },
-      { name: "Multi-Provider (CF / Resend)", icon: "i-lucide-plug-2" },
-    ],
+    bg: "bg-pink-400/10",
+    name: "Email",
+    description:
+      "Send transactional email with Vue or Markdown templates. Handle inbound email in a route.",
   },
   {
-    label: "App Layer",
-    icon: "i-lucide-layout-dashboard",
+    icon: "i-lucide-globe",
     color: "text-teal-400",
-    features: [
-      { name: "Analytics Engine", icon: "i-lucide-bar-chart-2" },
-      { name: "Multi-tenancy & Custom Domains", icon: "i-lucide-globe" },
-      { name: "Web Push Notifications", icon: "i-lucide-bell" },
-      { name: "In-App Notifications", icon: "i-lucide-bell-ring" },
-      { name: "Comments & Reactions", icon: "i-lucide-message-circle" },
-      { name: "Rate Limiting", icon: "i-lucide-shield-alert" },
-      { name: "Edge PWA", icon: "i-lucide-smartphone" },
-      { name: "SEO & Sitemap", icon: "i-lucide-search" },
-    ],
+    bg: "bg-teal-400/10",
+    name: "Multi-tenancy",
+    description:
+      "Subdomain routing, Cloudflare for SaaS custom domains, automated SSL, and tenant isolation.",
   },
   {
-    label: "Infrastructure",
+    icon: "i-lucide-bar-chart-2",
+    color: "text-violet-400",
+    bg: "bg-violet-400/10",
+    name: "Analytics",
+    description:
+      "Privacy-first pageview tracking and custom business events via Cloudflare Analytics Engine.",
+  },
+  {
+    icon: "i-lucide-bell",
+    color: "text-amber-400",
+    bg: "bg-amber-400/10",
+    name: "Notifications",
+    description:
+      "In-app feeds, realtime push via Durable Objects, and browser Web Push with VAPID.",
+  },
+  {
+    icon: "i-lucide-message-circle",
+    color: "text-cyan-400",
+    bg: "bg-cyan-400/10",
+    name: "Comments",
+    description: "Threaded comments with reactions, moderation, and D1 persistence out of the box.",
+  },
+  {
+    icon: "i-lucide-shield-alert",
+    color: "text-red-400",
+    bg: "bg-red-400/10",
+    name: "Rate Limiting",
+    description:
+      "Per-route and per-user rate limiting backed by Cloudflare's native rate limiter or KV.",
+  },
+  {
     icon: "i-lucide-server",
     color: "text-muted",
-    features: [
-      { name: "Durable Objects", icon: "i-lucide-box" },
-      { name: "Browser Rendering", icon: "i-lucide-chrome" },
-      { name: "Cloudflare Images", icon: "i-lucide-image" },
-      { name: "Secrets Store", icon: "i-lucide-key-round" },
-      { name: "Service Bindings", icon: "i-lucide-link-2" },
-      { name: "Version Metadata", icon: "i-lucide-tag" },
-      { name: "Cloudflare for SaaS", icon: "i-lucide-cloud" },
-    ],
+    bg: "bg-default",
+    name: "Infrastructure",
+    description:
+      "Durable Objects, Browser Rendering, Cloudflare Images, Secrets Store, and Service Bindings.",
   },
   {
-    label: "Developer Experience",
     icon: "i-lucide-terminal",
     color: "text-highlighted",
-    features: [
-      { name: "nf CLI", icon: "i-lucide-terminal" },
-      { name: "Local Miniflare Dev", icon: "i-lucide-laptop" },
-      { name: "TypeScript Globals", icon: "i-lucide-braces" },
-      { name: "Auto-imports", icon: "i-lucide-wand-2" },
-      { name: "Nuxt DevTools Panel", icon: "i-lucide-wrench" },
-      { name: "Doctor & Health Check", icon: "i-lucide-stethoscope" },
-      { name: "Preview Deployments", icon: "i-lucide-git-branch-plus" },
-    ],
+    bg: "bg-elevated",
+    name: "Developer Experience",
+    description:
+      "nf CLI, local Miniflare dev, TypeScript globals, auto-imports, DevTools panel, and health checks.",
   },
 ]
 </script>
 
 <template>
-  <section class="border-b border-default/80 py-14 lg:py-20">
-    <UContainer>
-      <div class="mx-auto max-w-2xl text-center">
-        <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Everything in one module
-        </h2>
-        <p class="mt-3 text-base text-muted">
-          Every primitive, feature, and tool NuxtFlare ships — ready to enable with one line in nuxt.config.
-        </p>
-      </div>
-
-      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-        <div
-          v-for="group in groups"
-          :key="group.label"
-          class="rounded-2xl border border-default bg-elevated/60 p-5"
-        >
-          <div class="mb-4 flex items-center gap-2">
-            <UIcon :name="group.icon" class="h-4 w-4 shrink-0" :class="group.color" />
-            <span class="text-sm font-bold tracking-tight" :class="group.color">{{group.label}}</span>
-          </div>
-          <ul class="space-y-2">
-            <li
-              v-for="f in group.features"
-              :key="f.name"
-              class="flex items-center gap-2 text-xs text-toned"
-            >
-              <UIcon :name="f.icon" class="h-3.5 w-3.5 shrink-0 text-muted" />
-              <span>{{f.name}}</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </UContainer>
-  </section>
+  <UPageSection
+    title="Everything in one module"
+    description="Every primitive and feature ready to enable with one line in nuxt.config."
+  >
+    <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <UPageCard
+        v-for="f in features"
+        variant="subtle"
+        :key="f.name"
+        :title="f.name"
+        :icon="f.icon"
+        :description="f.description"
+        :ui="{
+          leading: `flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${f.bg}`,
+          leadingIcon: f.color,
+        }"
+      />
+    </div>
+  </UPageSection>
 </template>
