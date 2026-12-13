@@ -47,11 +47,7 @@ vi.mock("nuxt/server", async (importOriginal) => {
   }
 })
 
-import {
-  ensureAuthTables,
-  handleOAuthSuccess,
-  deleteUserAccount,
-} from "../src/runtime/server/utils/auth"
+import { handleOAuthSuccess, deleteUserAccount } from "../src/runtime/server/utils/auth"
 import { defineOAuthGoogleEventHandler } from "../src/runtime/server/utils/auth/oauth"
 import { beginOAuthState, consumeOAuthState } from "../src/runtime/server/utils/auth/oauth-state"
 import { verifyOtpCode, sendOtpCode } from "../src/runtime/server/utils/auth/passwordless"
@@ -137,34 +133,6 @@ describe("Auth server utils security", () => {
         user: { id: "g_1", email: "ghost@example.com", name: "Ghost" },
       }),
     ).rejects.toMatchObject({ statusCode: 500 })
-  })
-
-  it("ensureAuthTables ignores duplicate column errors but surfaces real D1 errors", async () => {
-    const brokenDb = {
-      batch: async () => [],
-      prepare: (sql: string) => ({
-        run: async () => {
-          if (sql.includes("ALTER TABLE")) {
-            throw new Error("D1_ERROR: disk I/O error")
-          }
-          return { success: true }
-        },
-      }),
-    }
-    await expect(ensureAuthTables(brokenDb)).rejects.toThrow("D1_ERROR: disk I/O error")
-
-    const dupDb = {
-      batch: async () => [],
-      prepare: (sql: string) => ({
-        run: async () => {
-          if (sql.includes("ALTER TABLE")) {
-            throw new Error("duplicate column name: username")
-          }
-          return { success: true }
-        },
-      }),
-    }
-    await expect(ensureAuthTables(dupDb)).resolves.toBeUndefined()
   })
 
   it("deleteUserAccount fails closed when D1 is unavailable", async () => {

@@ -3,7 +3,6 @@ import { createError, type RequestEvent } from "nuxt/server"
 import { getD1Binding } from "../../../db"
 import type { NuxtFlareUser, NuxtFlareSession } from "../../../types/auth"
 import { resolveTableName } from "../table-names"
-import { ensureAuthTables } from "./index"
 import { hashSessionToken, getAuthSession, setAuthSession } from "./session"
 
 const userTbl = (e?: RequestEvent) => resolveTableName("user", e)
@@ -62,7 +61,6 @@ export async function startImpersonation(
   }
 
   const d1 = getD1(event)
-  await ensureAuthTables(d1)
 
   const dbTarget = (await d1
     .prepare(
@@ -188,13 +186,13 @@ export async function stopImpersonation(
   return { success: true, user: impersonator }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Personal Access Tokens (PAT / Machine-to-Machine)
-// ─────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 /**
- * Creates a new Personal Access Token (PAT) for the current user. Returns the raw token ONCE — only
- * the SHA-256 hash is stored.
+ * Creates a new Personal Access Token (PAT) for the current user. Returns the raw token ONCE â€”
+ * only the SHA-256 hash is stored.
  *
  * @example
  *   ;```ts
@@ -283,7 +281,6 @@ export async function createApiToken(
   }
 
   const d1 = getD1(event)
-  await ensureAuthTables(d1)
 
   // Build raw token: qp_live_ + 32 random bytes (hex)
   const randomBytes = new Uint8Array(32)
@@ -335,7 +332,6 @@ export async function listApiTokens(event: RequestEvent): Promise<
   }
 
   const d1 = getD1(event)
-  await ensureAuthTables(d1)
 
   const results = await d1
     .prepare(`
@@ -377,7 +373,6 @@ export async function revokeApiToken(
   }
 
   const d1 = getD1(event)
-  await ensureAuthTables(d1)
 
   // Ensure only the owner (or admin) can delete
   const existing = (await d1

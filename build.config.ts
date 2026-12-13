@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync } from "node:fs"
+import { cpSync, existsSync, mkdirSync } from "node:fs"
 
 import { defineBuildConfig } from "unbuild"
 
@@ -51,10 +51,14 @@ export default defineBuildConfig({
     "build:done": () => {
       // Copy Vue SFC files verbatim — unbuild/mkdist can't transform them without vue-sfc-transformer.
       // Nuxt will compile them at app build time, so we just need them present in dist/.
-      mkdirSync("dist/runtime/app/pages", { recursive: true })
-      cpSync("src/runtime/app/pages", "dist/runtime/app/pages", { recursive: true })
-      mkdirSync("dist/runtime/app/components", { recursive: true })
-      cpSync("src/runtime/app/components", "dist/runtime/app/components", { recursive: true })
+      if (existsSync("src/runtime/app/pages")) {
+        mkdirSync("dist/runtime/app/pages", { recursive: true })
+        cpSync("src/runtime/app/pages", "dist/runtime/app/pages", { recursive: true })
+      }
+      if (existsSync("src/runtime/app/components")) {
+        mkdirSync("dist/runtime/app/components", { recursive: true })
+        cpSync("src/runtime/app/components", "dist/runtime/app/components", { recursive: true })
+      }
       console.log("✓ Copied Vue SFC pages and components to dist/runtime/app/")
     },
   },

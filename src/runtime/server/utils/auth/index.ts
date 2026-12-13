@@ -4,7 +4,7 @@ import { createError, type RequestEvent } from "nuxt/server"
 export { type NuxtFlareRole, getRoleFromEnv } from "./role-env"
 import type { NuxtFlareUser, NuxtFlareSession } from "../../../types/auth"
 import { getSessionSecret } from "../config"
-import { resolveTableName, resolveIndexName } from "../table-names"
+import { resolveTableName } from "../table-names"
 import { resolveAuthTableName, type AuthTableOverrideOptions } from "./auth-schema-resolver"
 import { detectHashType, verifyLegacyPassword } from "./legacy-hash"
 import { type NuxtFlareRole, getRoleFromEnv } from "./role-env"
@@ -115,270 +115,7 @@ export async function requireServerSession(
 import { getD1Binding } from "../../../db"
 import { getNuxtFlareConfig } from "../config"
 import { encryptToken } from "../crypto"
-import { ensureRbacTables } from "./rbac"
 import { createDeviceSession, setAuthSession, revokeAllDeviceSessions } from "./session"
-
-const ensureAuthTablesPromises = new Map<string, Promise<void>>()
-
-/** Ensures auth core tables (user, account, session, verification, etc.) exist in D1. */
-export async function ensureAuthTables(d1: any, event?: RequestEvent): Promise<void> {
-  const userTbl = resolveTableName("user", event)
-  const accountTbl = resolveTableName("account", event)
-  const sessionTbl = resolveTableName("session", event)
-  const verificationTbl = resolveTableName("verification", event)
-  const twoFactorTbl = resolveTableName("two_factor", event)
-  const passkeyTbl = resolveTableName("passkey", event)
-  const organizationTbl = resolveTableName("organization", event)
-  const memberTbl = resolveTableName("member", event)
-  const invitationTbl = resolveTableName("invitation", event)
-  const apiTokenTbl = resolveTableName("api_token", event)
-  const ssoConnectionTbl = resolveTableName("sso_connection", event)
-  const auditLogTbl = resolveTableName("audit_log", event)
-
-  const cacheKey = [
-    userTbl,
-    accountTbl,
-    sessionTbl,
-    verificationTbl,
-    twoFactorTbl,
-    passkeyTbl,
-    organizationTbl,
-    memberTbl,
-    invitationTbl,
-    apiTokenTbl,
-    ssoConnectionTbl,
-    auditLogTbl,
-  ].join("|")
-
-  let pending = ensureAuthTablesPromises.get(cacheKey)
-  if (!pending) {
-    pending = (async () => {
-      await d1.batch([
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${userTbl} (
-            id TEXT PRIMARY KEY,
-            name TEXT NOT NULL,
-            email TEXT NOT NULL UNIQUE,
-            email_verified INTEGER NOT NULL DEFAULT 0,
-            image TEXT,
-            role TEXT DEFAULT 'user',
-            created_at INTEGER NOT NULL,
-            updated_at INTEGER NOT NULL
-          )
-        `),
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${accountTbl} (
-            id TEXT PRIMARY KEY,
-            account_id TEXT NOT NULL,
-            provider_id TEXT NOT NULL,
-            user_id TEXT NOT NULL REFERENCES ${userTbl}(id) ON DELETE CASCADE,
-            access_token TEXT,
-            refresh_token TEXT,
-            id_token TEXT,
-            access_token_expires_at INTEGER,
-            refresh_token_expires_at INTEGER,
-            scope TEXT,
-            password TEXT,
-            created_at INTEGER NOT NULL,
-            updated_at INTEGER NOT NULL
-          )
-        `),
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${sessionTbl} (
-            id TEXT PRIMARY KEY,
-            expires_at INTEGER NOT NULL,
-            token TEXT NOT NULL UNIQUE,
-            created_at INTEGER NOT NULL,
-            updated_at INTEGER NOT NULL,
-            client_type TEXT DEFAULT 'web',
-            ip_address TEXT,
-            user_agent TEXT,
-            user_id TEXT NOT NULL REFERENCES ${userTbl}(id) ON DELETE CASCADE
-          )
-        `),
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${verificationTbl} (
-            id TEXT PRIMARY KEY,
-            identifier TEXT NOT NULL,
-            value TEXT NOT NULL,
-            expires_at INTEGER NOT NULL,
-            created_at INTEGER,
-            updated_at INTEGER
-          )
-        `),
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${twoFactorTbl} (
-            id TEXT PRIMARY KEY,
-            user_id TEXT NOT NULL UNIQUE REFERENCES ${userTbl}(id) ON DELETE CASCADE,
-            secret TEXT NOT NULL,
-            backup_codes TEXT NOT NULL,
-            enabled INTEGER DEFAULT 1,
-            created_at INTEGER NOT NULL
-          )
-        `),
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${passkeyTbl} (
-            id TEXT PRIMARY KEY,
-            name TEXT,
-            public_key BLOB NOT NULL,
-            user_id TEXT NOT NULL REFERENCES ${userTbl}(id) ON DELETE CASCADE,
-            credential_id TEXT NOT NULL UNIQUE,
-            counter INTEGER NOT NULL DEFAULT 0,
-            device_type TEXT,
-            backed_up INTEGER DEFAULT 0,
-            transports TEXT,
-            created_at INTEGER NOT NULL
-          )
-        `),
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${organizationTbl} (
-            id TEXT PRIMARY KEY,
-            name TEXT NOT NULL,
-            slug TEXT NOT NULL UNIQUE,
-            logo TEXT,
-            metadata TEXT,
-            mfa_required INTEGER DEFAULT 0,
-            created_at INTEGER NOT NULL
-          )
-        `),
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${memberTbl} (
-            id TEXT PRIMARY KEY,
-            organization_id TEXT NOT NULL REFERENCES ${organizationTbl}(id) ON DELETE CASCADE,
-            user_id TEXT NOT NULL REFERENCES ${userTbl}(id) ON DELETE CASCADE,
-            role TEXT NOT NULL DEFAULT 'member',
-            created_at INTEGER NOT NULL,
-            UNIQUE(organization_id, user_id)
-          )
-        `),
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${invitationTbl} (
-            id TEXT PRIMARY KEY,
-            organization_id TEXT NOT NULL REFERENCES ${organizationTbl}(id) ON DELETE CASCADE,
-            email TEXT NOT NULL,
-            role TEXT NOT NULL DEFAULT 'member',
-            token_hash TEXT NOT NULL,
-            status TEXT DEFAULT 'pending',
-            expires_at INTEGER NOT NULL,
-            created_at INTEGER NOT NULL
-          )
-        `),
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${apiTokenTbl} (
-            id TEXT PRIMARY KEY,
-            user_id TEXT NOT NULL REFERENCES ${userTbl}(id) ON DELETE CASCADE,
-            name TEXT NOT NULL,
-            token_hash TEXT NOT NULL,
-            scopes TEXT DEFAULT '["*"]',
-            last_used_at INTEGER,
-            expires_at INTEGER,
-            created_at INTEGER NOT NULL
-          )
-        `),
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${ssoConnectionTbl} (
-            id TEXT PRIMARY KEY,
-            organization_id TEXT REFERENCES ${organizationTbl}(id) ON DELETE CASCADE,
-            provider_type TEXT NOT NULL,
-            name TEXT NOT NULL,
-            domain TEXT,
-            client_id TEXT,
-            client_secret TEXT,
-            issuer TEXT,
-            sso_url TEXT,
-            token_url TEXT,
-            userinfo_url TEXT,
-            cert TEXT,
-            enabled INTEGER DEFAULT 1,
-            created_at INTEGER NOT NULL,
-            updated_at INTEGER NOT NULL
-          )
-        `),
-        d1.prepare(`
-          CREATE TABLE IF NOT EXISTS ${auditLogTbl} (
-            id TEXT PRIMARY KEY,
-            user_id TEXT,
-            action TEXT NOT NULL,
-            target_type TEXT,
-            target_id TEXT,
-            details TEXT,
-            ip_address TEXT,
-            user_agent TEXT,
-            created_at INTEGER NOT NULL DEFAULT (unixepoch() * 1000),
-            updated_at INTEGER NOT NULL DEFAULT (unixepoch() * 1000)
-          )
-        `),
-        // Secondary indexes for hot paths
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(sessionTbl, "user_id")} ON ${sessionTbl}(user_id)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(sessionTbl, "token")} ON ${sessionTbl}(token)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(sessionTbl, "expires_at")} ON ${sessionTbl}(expires_at)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(accountTbl, "user_id")} ON ${accountTbl}(user_id)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(memberTbl, "user_id")} ON ${memberTbl}(user_id)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(memberTbl, "org_id")} ON ${memberTbl}(organization_id)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(apiTokenTbl, "user_id")} ON ${apiTokenTbl}(user_id)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(auditLogTbl, "user_id")} ON ${auditLogTbl}(user_id)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(auditLogTbl, "action")} ON ${auditLogTbl}(action)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(auditLogTbl, "target")} ON ${auditLogTbl}(target_type, target_id)`,
-        ),
-        d1.prepare(
-          `CREATE INDEX IF NOT EXISTS ${resolveIndexName(auditLogTbl, "created_at")} ON ${auditLogTbl}(created_at)`,
-        ),
-      ])
-
-      // Ensure extended user columns exist if user table was created earlier or externally
-      const userColumns = [
-        `ALTER TABLE ${userTbl} ADD COLUMN username TEXT`,
-        `ALTER TABLE ${userTbl} ADD COLUMN status TEXT DEFAULT 'active'`,
-        `ALTER TABLE ${userTbl} ADD COLUMN bio TEXT`,
-        `ALTER TABLE ${userTbl} ADD COLUMN website TEXT`,
-        `ALTER TABLE ${userTbl} ADD COLUMN location TEXT`,
-        `ALTER TABLE ${userTbl} ADD COLUMN social_links TEXT`,
-        `ALTER TABLE ${userTbl} ADD COLUMN public_email TEXT`,
-        `ALTER TABLE ${userTbl} ADD COLUMN avatar TEXT`,
-        `ALTER TABLE ${userTbl} ADD COLUMN google_id TEXT`,
-        `ALTER TABLE ${auditLogTbl} ADD COLUMN ip_address TEXT`,
-        `ALTER TABLE ${auditLogTbl} ADD COLUMN user_agent TEXT`,
-        `ALTER TABLE ${sessionTbl} ADD COLUMN client_type TEXT DEFAULT 'web'`,
-      ]
-      for (const alterSql of userColumns) {
-        try {
-          await d1.prepare(alterSql).run()
-        } catch (err: any) {
-          const msg = String(err?.message || err).toLowerCase()
-          if (!msg.includes("duplicate column")) {
-            throw err
-          }
-        }
-      }
-      await ensureRbacTables(d1, event).catch(() => {})
-    })().catch((err) => {
-      ensureAuthTablesPromises.delete(cacheKey)
-      throw err
-    })
-    ensureAuthTablesPromises.set(cacheKey, pending)
-  }
-
-  return pending
-}
 
 export interface NormalizeOAuthProfileOptions {
   provider: string
@@ -440,7 +177,6 @@ export async function handleOAuthSuccess({
   let d1: any
   try {
     d1 = getD1Binding(bindingName, event)
-    await ensureAuthTables(d1)
   } catch (err: any) {
     console.error("[flare:auth] Failed to initialize D1 auth tables:", err)
     throw createError({
@@ -652,7 +388,7 @@ export async function handleOAuthSuccess({
     sessionData.sessionId = deviceSession.sessionId
   } catch (err) {
     console.warn("[flare:auth] Failed to register device session:", err)
-    // Non-critical — session cookie is still valid without D1 registry
+    // Non-critical â€” session cookie is still valid without D1 registry
   }
 
   // Set sealed session cookie

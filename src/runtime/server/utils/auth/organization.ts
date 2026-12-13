@@ -11,7 +11,6 @@ import { getNuxtFlareConfig } from "../config"
 import { escapeHtml, sanitizeUrl } from "../email-templates"
 import { slugify } from "../string"
 import { resolveTableName } from "../table-names"
-import { ensureAuthTables } from "./index"
 import { hashSessionToken, getAuthSession, setAuthSession } from "./session"
 
 const orgTbl = (e?: RequestEvent) => resolveTableName("organization", e)
@@ -57,7 +56,6 @@ export async function createOrganization(
   }
 
   const d1 = getD1(event)
-  await ensureAuthTables(d1)
 
   const orgId = crypto.randomUUID()
   const baseSlug = slugify(input.slug || name) || `org-${orgId.slice(0, 6)}`
@@ -143,7 +141,6 @@ export async function listUserOrganizations(
   userId: string,
 ): Promise<Array<NuxtFlareOrganization & { role: string; memberId: string }>> {
   const d1 = getD1(event)
-  await ensureAuthTables(d1)
 
   const results = await d1
     .prepare(`
@@ -181,7 +178,6 @@ export async function switchActiveOrganization(
   }
 
   const d1 = getD1(event)
-  await ensureAuthTables(d1)
 
   // Verify membership and get role
   const member = (await d1
@@ -271,7 +267,6 @@ export async function inviteOrganizationMember(
   }
 
   const d1 = getD1(event)
-  await ensureAuthTables(d1)
 
   // Verify caller is owner or admin in this organization
   const callerMember = (await d1
@@ -430,7 +425,6 @@ export async function removeOrganizationMember(
   }
 
   const d1 = getD1(event)
-  await ensureAuthTables(d1)
 
   // Fetch caller's membership
   const callerMember = (await d1
@@ -549,7 +543,6 @@ export async function acceptOrganizationInvitation(
 
   const tokenHash = await hashSessionToken(token)
   const d1 = getD1(event)
-  await ensureAuthTables(d1, event)
 
   const invitation = (await d1
     .prepare(`SELECT * FROM ${invitationTbl(event)} WHERE token_hash = ? LIMIT 1`)
@@ -622,7 +615,6 @@ export async function listOrganizationMembers(
   }
 
   const d1 = getD1(event)
-  await ensureAuthTables(d1)
 
   // Verify caller membership
   const caller = await d1
