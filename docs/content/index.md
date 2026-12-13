@@ -100,7 +100,7 @@ export default defineAgent({
 ::home-bento-grid
 ::
 
-::home-comparison
+::home-features
 ::
 
 ::home-cta
