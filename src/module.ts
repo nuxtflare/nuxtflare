@@ -199,70 +199,70 @@ const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
 
     // ── File-system-based auto-discovery for edge primitives ──
     // 1. Database (db/)
-    if (options.db !== false && !options.db && !options.d1) {
+    if (flareConfig.db !== false && !options.db && !options.d1) {
       if (findSchemaFiles(layers).length > 0) {
         options.db = true
       }
     }
 
     // 2. Cron & Scheduled Tasks (server/tasks/, server/cron/)
-    if (options.cron !== false && !options.cron) {
+    if (flareConfig.cron !== false && !options.cron) {
       if (findScheduledTasks(layers).length > 0) {
         options.cron = true
       }
     }
 
     // 3. Queues (server/queues/)
-    if (options.queue !== false && !options.queue) {
+    if (flareConfig.queue !== false && !options.queue) {
       if (findQueueFiles(layers).length > 0) {
         options.queue = true
       }
     }
 
     // 4. Inbound Email Handlers (server/email/)
-    if (options.email !== false && !options.email) {
+    if (flareConfig.email !== false && !options.email) {
       if (findEmailHandlerFiles(layers).length > 0) {
         options.email = true
       }
     }
 
     // 5. Workflows (server/workflows/)
-    if (options.workflows !== false && !options.workflows) {
+    if (flareConfig.workflows !== false && !options.workflows) {
       if (findWorkflowFiles(layers).length > 0) {
         options.workflows = true
       }
     }
 
     // 6. Durable Objects (server/do/)
-    if (options.do !== false && !options.do) {
+    if (flareConfig.do !== false && !options.do) {
       if (findDurableObjectFiles(layers).length > 0) {
         options.do = true
       }
     }
 
     // 7. AI Agents (server/agents/ or server/tools/)
-    if (options.agents !== false && !options.agents) {
+    if (flareConfig.agents !== false && !options.agents) {
       if (findAgentFiles(layers).length > 0 || findToolFiles(layers).length > 0) {
         options.agents = true
       }
     }
 
     // 8. Edge Bots & Webhooks (server/bots/ or server/bot/)
-    if (options.bots !== false && !options.bots) {
+    if (flareConfig.bots !== false && !options.bots) {
       if (findBotFiles(layers).length > 0) {
         options.bots = true
       }
     }
 
     // 9. Background Jobs (server/jobs/)
-    if (options.jobs !== false && !options.jobs) {
+    if (flareConfig.jobs !== false && !options.jobs) {
       if (findJobFiles(layers).length > 0) {
         options.jobs = true
       }
     }
 
     // 10. Model Context Protocol (server/mcp/, server/mcp.ts)
-    if (options.mcp !== false && !options.mcp) {
+    if (flareConfig.mcp !== false && !options.mcp) {
       if (findMcpFiles(layers).length > 0) {
         options.mcp = true
       }
@@ -279,7 +279,7 @@ const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
     }
 
     if (options.auth) {
-      if (options.db !== false) options.db = options.db || true
+      if (flareConfig.db !== false) options.db = options.db || true
       options.kv = true
     }
 
@@ -310,12 +310,12 @@ const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
     }
 
     if (options.notifications || options.notify) {
-      if (options.db !== false) options.db = true
+      if (flareConfig.db !== false) options.db = true
       options.notifications = options.notifications || options.notify
     }
 
     if (options.comments) {
-      if (options.db !== false) options.db = true
+      if (flareConfig.db !== false) options.db = true
     }
 
     // Dev-only auto-install for missing pinned feature dependencies (before aliases so they resolve immediately)

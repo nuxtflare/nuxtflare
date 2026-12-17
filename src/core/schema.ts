@@ -404,10 +404,16 @@ export async function setupSchema(
             for (const table of tables) {
               if (emittedGlobalModels.has(table.modelName)) continue
               emittedGlobalModels.add(table.modelName)
-              lines.push(`    type ${table.modelName} = _DBTypes.DB.${table.modelName}`)
-              lines.push(`    type New${table.modelName} = _DBTypes.DB.New${table.modelName}`)
-              lines.push(`    type Insert${table.modelName} = _DBTypes.DB.Insert${table.modelName}`)
-              lines.push(`    type Update${table.modelName} = _DBTypes.DB.Update${table.modelName}`)
+              lines.push(`    export type ${table.modelName} = _DBTypes.DB.${table.modelName}`)
+              lines.push(
+                `    export type New${table.modelName} = _DBTypes.DB.New${table.modelName}`,
+              )
+              lines.push(
+                `    export type Insert${table.modelName} = _DBTypes.DB.Insert${table.modelName}`,
+              )
+              lines.push(
+                `    export type Update${table.modelName} = _DBTypes.DB.Update${table.modelName}`,
+              )
             }
           }
           for (const sec of dbs.filter((d) => !d.isPrimary)) {
@@ -415,16 +421,16 @@ export async function setupSchema(
             lines.push(`    namespace ${sec.identifiers.key} {`)
             for (const table of secScanned.tables) {
               lines.push(
-                `      type ${table.modelName} = _DBTypes.DB.${sec.identifiers.key}.${table.modelName}`,
+                `      export type ${table.modelName} = _DBTypes.DB.${sec.identifiers.key}.${table.modelName}`,
               )
               lines.push(
-                `      type New${table.modelName} = _DBTypes.DB.${sec.identifiers.key}.New${table.modelName}`,
+                `      export type New${table.modelName} = _DBTypes.DB.${sec.identifiers.key}.New${table.modelName}`,
               )
               lines.push(
-                `      type Insert${table.modelName} = _DBTypes.DB.${sec.identifiers.key}.Insert${table.modelName}`,
+                `      export type Insert${table.modelName} = _DBTypes.DB.${sec.identifiers.key}.Insert${table.modelName}`,
               )
               lines.push(
-                `      type Update${table.modelName} = _DBTypes.DB.${sec.identifiers.key}.Update${table.modelName}`,
+                `      export type Update${table.modelName} = _DBTypes.DB.${sec.identifiers.key}.Update${table.modelName}`,
               )
             }
             lines.push("    }")

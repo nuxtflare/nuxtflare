@@ -51,7 +51,7 @@ export const FEATURE_DEPS = {
   webauthn: {
     description: "Passkey / WebAuthn server support",
     dependencies: {
-      "@simplewebauthn/server": "^14.2.0",
+      "@simplewebauthn/server": "^14.2.1",
     },
   },
   browser: {
@@ -63,8 +63,8 @@ export const FEATURE_DEPS = {
   fate: {
     description: "Normalized data-fetching client (@nkzw/fate, vue-fate)",
     dependencies: {
-      "@nkzw/fate": "^2.2.6",
-      "vue-fate": "^2.2.6",
+      "@nkzw/fate": "^3.0.0",
+      "vue-fate": "^3.0.0",
     },
   },
   postgres: {

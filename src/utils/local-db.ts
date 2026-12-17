@@ -221,7 +221,7 @@ export function applyD1Migrations(cwd: string, options: ApplyD1MigrationsOptions
     if (options.remote) {
       wranglerArgs.push("--remote")
     } else {
-      wranglerArgs.push("--local", "--persist-to", resolve(cwd, ".wrangler/state"))
+      wranglerArgs.push("--force", "--local", "--persist-to", resolve(cwd, ".wrangler/state"))
     }
 
     const targetLabel = options.remote ? "remote Cloudflare D1" : "local Cloudflare D1"

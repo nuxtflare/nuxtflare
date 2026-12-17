@@ -15,17 +15,17 @@
   },
   "dependencies": {
     "@nuxt/content": "^3.17.0",
-    "@nuxt/ui": "^4.13.2",
-    "nuxt": "npm:nuxt-nightly@^5.0.0-2612120032-25a8392",
+    "@nuxt/ui": "^4.13.3",
+    "nuxt": "npm:nuxt-nightly@^5.0.0-2612151807-7970d1c",
     "nuxtflare": "workspace:*",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.47",
     "vue-router": "^5.7.1"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.165",
-    "@iconify-json/simple-icons": "^1.2.106",
-    "@iconify-json/vscode-icons": "^1.2.105",
+    "@iconify-json/lucide": "^1.2.167",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@iconify-json/vscode-icons": "^1.2.107",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   }

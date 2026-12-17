@@ -30,7 +30,7 @@ const route = useRoute()
           label="Console"
         />
         <UButton
-          to="https://nuxtflare.workers.dev"
+          to="https://nuxtflare.nuxtflare.workers.dev"
           target="_blank"
           icon="i-lucide-external-link"
           trailing
