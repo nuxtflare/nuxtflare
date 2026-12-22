@@ -21,21 +21,21 @@ export const FEATURE_DEPS = {
   shiki: {
     description: "Syntax highlighting for code blocks (shiki)",
     dependencies: {
-      shiki: "4.6.1",
+      shiki: "4.7.0",
     },
   },
   editor: {
     description: "Rich-text editor (@tiptap/vue-3, @tiptap/starter-kit, tables, text-align)",
     dependencies: {
-      "@tiptap/core": "^3.35.2",
-      "@tiptap/pm": "^3.35.2",
-      "@tiptap/starter-kit": "^3.35.2",
-      "@tiptap/vue-3": "^3.35.2",
-      "@tiptap/extension-text-align": "^3.35.2",
-      "@tiptap/extension-table": "^3.35.2",
-      "@tiptap/extension-table-row": "^3.35.2",
-      "@tiptap/extension-table-header": "^3.35.2",
-      "@tiptap/extension-table-cell": "^3.35.2",
+      "@tiptap/core": "^3.35.3",
+      "@tiptap/pm": "^3.35.3",
+      "@tiptap/starter-kit": "^3.35.3",
+      "@tiptap/vue-3": "^3.35.3",
+      "@tiptap/extension-text-align": "^3.35.3",
+      "@tiptap/extension-table": "^3.35.3",
+      "@tiptap/extension-table-row": "^3.35.3",
+      "@tiptap/extension-table-header": "^3.35.3",
+      "@tiptap/extension-table-cell": "^3.35.3",
     },
   },
   drizzle: {

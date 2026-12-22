@@ -111,12 +111,12 @@ export async function setupSchema(
             )
             .join("\n")
           lines.push(
-            "type _CallableSchema = typeof _primarySchema & {",
+            "type _CallableSchema = typeof _primarySchema & Record<string, unknown> & {",
             secOverloads,
             "  (name?: string): Record<string, any>;",
             "};",
             "export const schema = new Proxy(",
-            "  ((name?: string) => (name ? (_secondarySchemas as any)[name] : _primarySchema)) as _CallableSchema,",
+            "  ((name?: string) => (name ? (_secondarySchemas as any)[name] : _primarySchema)) as unknown as _CallableSchema,",
             "  {",
             "    get(_t, prop) { return (_primarySchema as any)[prop]; },",
             "    has(_t, prop) { return prop in _primarySchema; },",
@@ -127,9 +127,9 @@ export async function setupSchema(
           )
         } else {
           lines.push(
-            "type _CallableSchema = typeof _primarySchema & ((name?: string) => Record<string, any>);",
+            "type _CallableSchema = typeof _primarySchema & Record<string, unknown> & ((name?: string) => Record<string, any>);",
             "export const schema = new Proxy(",
-            "  ((name?: string) => (name ? undefined : _primarySchema)) as _CallableSchema,",
+            "  ((name?: string) => (name ? undefined : _primarySchema)) as unknown as _CallableSchema,",
             "  {",
             "    get(_t, prop) { return (_primarySchema as any)[prop]; },",
             "    has(_t, prop) { return prop in _primarySchema; },",

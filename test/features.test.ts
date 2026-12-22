@@ -9,7 +9,7 @@ describe("FEATURE_DEPS & resolveFeatureInstall", () => {
   it("resolves known feature names to pinned specs", () => {
     expect(resolveFeatureInstall("shiki")).toEqual({
       label: "shiki",
-      dependencies: ["shiki@4.6.1"],
+      dependencies: ["shiki@4.7.0"],
       devDependencies: [],
     })
 
