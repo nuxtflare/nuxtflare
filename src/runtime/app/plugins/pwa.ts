@@ -22,6 +22,7 @@ export default defineNuxtPlugin(() => {
   }
 
   const meta: Array<Record<string, string>> = [
+    { name: "mobile-web-app-capable", content: "yes" },
     { name: "apple-mobile-web-app-capable", content: "yes" },
     { name: "apple-mobile-web-app-status-bar-style", content: "default" },
     {
