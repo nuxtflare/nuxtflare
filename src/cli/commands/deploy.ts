@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs"
 
 import { defineCommand } from "citty"
-import { join, relative, resolve } from "pathe"
+import { dirname, join, relative, resolve } from "pathe"
 
 import { ensurePackage, resolveBinaryPath, spawnBinSync } from "../../utils/pkg.js"
 import { loadDotEnv } from "../utils.js"
@@ -609,18 +609,23 @@ export const deploy = defineCommand({
       try {
         if (Array.isArray(config.d1_databases) && config.d1_databases.length > 0) {
           const migConfigPath = wranglerConfigPath || rootConfigPath
+          const migConfigDir = migConfigPath ? dirname(migConfigPath) : cwd
 
           for (const d1 of config.d1_databases) {
             const hasId = d1.database_id && !d1.database_id.includes("LOCAL")
             const dbName = d1.database_name || d1.binding
 
             if (hasId && dbName) {
-              const explicitMigDir = d1.migrations_dir ? resolve(cwd, d1.migrations_dir) : null
+              const explicitMigDir = d1.migrations_dir
+                ? resolve(migConfigDir, d1.migrations_dir)
+                : null
               const isPrimary = (d1.binding || "DB").toUpperCase() === "DB"
               const secName = (d1.binding || "").toLowerCase().replace(/_db$/, "")
 
               const candidateMigDirs = [
                 explicitMigDir,
+                isPrimary ? resolve(cwd, ".output/server/flare/db/migrations") : null,
+                !isPrimary ? resolve(cwd, `.output/server/flare/db/migrations/${secName}`) : null,
                 isPrimary ? resolve(cwd, "flare/db/d1/migrations") : null,
                 isPrimary ? resolve(cwd, "flare/db/migrations") : null,
                 !isPrimary ? resolve(cwd, `flare/db/d1-${secName}/migrations`) : null,
@@ -644,7 +649,8 @@ export const deploy = defineCommand({
 
               if (foundMigDir) {
                 // Ensure the active wrangler configuration points to the exact discovered migrations folder
-                const relMigDir = relative(cwd, foundMigDir).replace(/\\/g, "/")
+                // Wrangler resolves `migrations_dir` relative to the config file directory (e.g. `.output/server/`)
+                const relMigDir = relative(migConfigDir, foundMigDir).replace(/\\/g, "/")
                 const expectedPattern = `${relMigDir}/*/migration.sql`
                 if (d1.migrations_dir !== relMigDir || d1.migrations_pattern !== expectedPattern) {
                   d1.migrations_dir = relMigDir
