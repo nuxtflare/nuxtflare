@@ -21,7 +21,7 @@ export const FEATURE_DEPS = {
   shiki: {
     description: "Syntax highlighting for code blocks (shiki)",
     dependencies: {
-      shiki: "4.7.0",
+      shiki: "4.8.2",
     },
   },
   editor: {

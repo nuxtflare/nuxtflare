@@ -14,18 +14,18 @@
     "preview": "nuxt preview"
   },
   "dependencies": {
-    "@nuxt/content": "^3.17.0",
+    "@nuxt/content": "^3.17.1",
     "@nuxt/ui": "^4.13.3",
-    "nuxt": "5.0.0-alpha.0",
+    "nuxt": "^5.0.0-alpha.1",
     "nuxtflare": "workspace:*",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.48",
-    "vue-router": "^5.7.6"
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.168",
+    "@iconify-json/lucide": "^1.2.169",
     "@iconify-json/simple-icons": "^1.2.107",
-    "@iconify-json/vscode-icons": "^1.2.109",
+    "@iconify-json/vscode-icons": "^1.2.110",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   }
