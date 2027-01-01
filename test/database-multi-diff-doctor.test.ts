@@ -44,7 +44,7 @@ describe("Multi-Database Migrations & Automated Schema Diff Doctor", () => {
         const schemaFile = join(tmpDir, "schema.ts")
         writeFileSync(
           schemaFile,
-          `export const user = sqliteTable("qp_user", { id: text() })\nexport const comment = sqliteTable("qp_comment", { id: text() })`,
+          `export const user = sqliteTable("nf_user", { id: text() })\nexport const comment = sqliteTable("nf_comment", { id: text() })`,
         )
         const tables = getExpectedTableNames({
           name: "default",
@@ -52,7 +52,7 @@ describe("Multi-Database Migrations & Automated Schema Diff Doctor", () => {
           schemaFiles: [schemaFile],
         } as any)
 
-        expect(tables).toEqual(["qp_comment", "qp_user"])
+        expect(tables).toEqual(["nf_comment", "nf_user"])
         expect(
           getExpectedTableNames({ name: "default", isPrimary: true, schemaFiles: [] } as any),
         ).toEqual([])

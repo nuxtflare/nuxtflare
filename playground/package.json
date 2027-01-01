@@ -10,11 +10,11 @@
     "preview": "nuxt preview"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.169",
+    "@iconify-json/lucide": "^1.2.171",
     "@nuxt/ui": "^4.13.3",
     "nuxt": "^5.0.0-alpha.1",
     "nuxtflare": "workspace:*",
-    "reka-ui": "^2.13.0",
+    "reka-ui": "^2.13.2",
     "tailwindcss": "^4.3.5",
     "vue-router": "^5.7.7"
   },

@@ -13,7 +13,7 @@ function getD1(event?: RequestEvent) {
   return getD1Binding(bindingName, event)
 }
 
-const TOKEN_PREFIX = "qp_live_"
+const TOKEN_PREFIX = "nf_live_"
 
 /**
  * Admin impersonates a target user by stacking an "impersonator" context into the sealed session.
@@ -282,7 +282,7 @@ export async function createApiToken(
 
   const d1 = getD1(event)
 
-  // Build raw token: qp_live_ + 32 random bytes (hex)
+  // Build raw token: nf_live_ + 32 random bytes (hex)
   const randomBytes = new Uint8Array(32)
   crypto.getRandomValues(randomBytes)
   const rawSecret = Array.from(randomBytes)
@@ -400,7 +400,7 @@ export async function revokeApiToken(
 }
 
 /**
- * Verifies a raw PAT token from `Authorization: Bearer qp_live_...` header. Returns the user and
+ * Verifies a raw PAT token from `Authorization: Bearer nf_live_...` header. Returns the user and
  * token metadata if valid; throws 401 if invalid/expired.
  *
  * @example

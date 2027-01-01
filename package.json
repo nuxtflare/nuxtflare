@@ -1,6 +1,6 @@
 {
   "name": "nuxtflare",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Zero-config Cloudflare Edge Platform for Nuxt",
   "keywords": [
     "analytics-engine",
@@ -122,7 +122,7 @@
     "docs:dev": "nuxt dev docs",
     "docs:generate": "nuxt generate docs",
     "docs:prepare": "nuxt prepare docs",
-    "qp": "node ./dist/cli/index.mjs",
+    "nf": "node ./dist/cli/index.mjs",
     "test": "vp test run",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json"
   },
@@ -138,19 +138,19 @@
   },
   "devDependencies": {
     "@cloudflare/puppeteer": "^2.0.1",
-    "@comark/vue": "^0.10.1",
+    "@comark/vue": "^0.11.0",
     "@nuxt/schema": "^5.0.0-alpha.1",
     "@nuxt/ui": "^4.13.3",
     "@simplewebauthn/server": "^14.2.1",
-    "@tiptap/core": "^3.35.3",
-    "@tiptap/extension-table": "^3.35.3",
-    "@tiptap/extension-table-cell": "^3.35.3",
-    "@tiptap/extension-table-header": "^3.35.3",
-    "@tiptap/extension-table-row": "^3.35.3",
-    "@tiptap/extension-text-align": "^3.35.3",
-    "@tiptap/pm": "^3.35.3",
-    "@tiptap/starter-kit": "^3.35.3",
-    "@tiptap/vue-3": "^3.35.3",
+    "@tiptap/core": "^3.35.4",
+    "@tiptap/extension-table": "^3.35.4",
+    "@tiptap/extension-table-cell": "^3.35.4",
+    "@tiptap/extension-table-header": "^3.35.4",
+    "@tiptap/extension-table-row": "^3.35.4",
+    "@tiptap/extension-text-align": "^3.35.4",
+    "@tiptap/pm": "^3.35.4",
+    "@tiptap/starter-kit": "^3.35.4",
+    "@tiptap/vue-3": "^3.35.4",
     "@types/node": "^26.6.12",
     "@typescript/typescript6": "^6.0.2",
     "comark": "^0.11.0",
@@ -158,10 +158,10 @@
     "drizzle-orm": "1.0.0-rc.6",
     "drizzle-seed": "1.0.0-rc.5",
     "h3": "^2.1.2",
-    "nitro": "^3.0.26122300",
+    "nitro": "^3.0.26123000",
     "nuxt": "^5.0.0-alpha.1",
-    "postgres": "^4.3.0",
-    "shiki": "^4.8.2",
+    "postgres": "^4.4.0",
+    "shiki": "^4.8.3",
     "typescript": "^7.0.2",
     "unbuild": "^3.6.1",
     "vite-plus": "catalog:",
@@ -269,7 +269,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.29.0",
+      "version": "12.31.0",
       "onFail": "ignore"
     }
   }

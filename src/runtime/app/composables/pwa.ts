@@ -87,6 +87,14 @@ export function usePwa(): UsePwaReturn {
     window.addEventListener("offline", () => {
       isOnline.value = false
     })
+    // Pick up any beforeinstallprompt event captured before Nuxt hydrated
+    const earlyPrompt = (window as any).__flarePwaPrompt as BeforeInstallPromptEvent | undefined
+    if (earlyPrompt && !isInstalled.value) {
+      deferredPrompt.value = earlyPrompt
+      hasPrompt.value = true
+      ;(window as any).__flarePwaPrompt = undefined
+    }
+
     window.addEventListener("beforeinstallprompt", (e: Event) => {
       e.preventDefault()
       deferredPrompt.value = e as BeforeInstallPromptEvent
@@ -96,6 +104,7 @@ export function usePwa(): UsePwaReturn {
       deferredPrompt.value = null
       hasPrompt.value = false
       isInstalled.value = true
+      ;(window as any).__flarePwaPrompt = undefined
     })
   }
 
@@ -121,9 +130,8 @@ export function usePwa(): UsePwaReturn {
 
   async function updateServiceWorker(reload = true): Promise<void> {
     const reg = swRegistration.value
+    needRefresh.value = false
     if (reg?.waiting) {
-      reg.waiting.postMessage({ type: "SKIP_WAITING" })
-      needRefresh.value = false
       if (reload && typeof window !== "undefined") {
         navigator.serviceWorker.addEventListener(
           "controllerchange",
@@ -133,6 +141,11 @@ export function usePwa(): UsePwaReturn {
           { once: true },
         )
       }
+      reg.waiting.postMessage({ type: "SKIP_WAITING" })
+      return
+    }
+    if (reload && typeof window !== "undefined") {
+      window.location.reload()
     }
   }
 

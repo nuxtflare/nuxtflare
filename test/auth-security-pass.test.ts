@@ -215,7 +215,7 @@ describe("Auth Security & Impersonation Boundaries", () => {
       expect(res.name).toBe("test-token")
       expect(res.scopes).toEqual(["read:data", "write:posts", "custom-scope_1"])
       expect(res.expiresAt).toBeGreaterThan(Date.now())
-      expect(res.token.startsWith("qp_live_")).toBe(true)
+      expect(res.token.startsWith("nf_live_")).toBe(true)
     })
   })
 

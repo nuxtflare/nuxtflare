@@ -23,9 +23,9 @@
     "vue-router": "^5.7.7"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.169",
-    "@iconify-json/simple-icons": "^1.2.107",
-    "@iconify-json/vscode-icons": "^1.2.110",
+    "@iconify-json/lucide": "^1.2.171",
+    "@iconify-json/simple-icons": "^1.2.108",
+    "@iconify-json/vscode-icons": "^1.2.112",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   }

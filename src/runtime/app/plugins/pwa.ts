@@ -50,5 +50,12 @@ export default defineNuxtPlugin(() => {
   useHead({
     link: links as any,
     meta: meta as any,
+    script: [
+      {
+        innerHTML:
+          "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__flarePwaPrompt=e;});",
+        tagPosition: "head",
+      },
+    ],
   })
 })

@@ -68,7 +68,7 @@ const keygen = defineCommand({
     description: "Generate a cryptographically random FLARE_CLOUD_SECRET token",
   },
   run() {
-    const token = `qpc_${randomBytes(32).toString("hex")}`
+    const token = `nfc_${randomBytes(32).toString("hex")}`
     console.log(`\nFLARE_CLOUD_SECRET=${token}\n`)
     console.log(
       "Add this to your Worker secrets via `nf secret push` or NuxtFlare Cloud -> Connect Runtime.",

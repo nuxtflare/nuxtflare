@@ -15,7 +15,7 @@ export async function getNuxtFlareSession(event: RequestEvent): Promise<NuxtFlar
 
 /**
  * Resolves the unified authentication context for the current request. Unifies Bearer PAT tokens
- * (qp_live_...) and cookie sessions. Returns null if unauthenticated (never throws).
+ * (nf_live_...) and cookie sessions. Returns null if unauthenticated (never throws).
  *
  * @example
  *   ;```ts
@@ -26,7 +26,7 @@ export async function getNuxtFlareSession(event: RequestEvent): Promise<NuxtFlar
 export async function getAuthContext(event: RequestEvent): Promise<NuxtFlareAuthContext | null> {
   // 1. Check Bearer Authorization header for Personal Access Tokens
   const authHeader = getRequestHeader(event, "authorization") || ""
-  const bearerMatch = authHeader.match(/^Bearer\s+(qp_live_[a-zA-Z0-9_-]+)$/)
+  const bearerMatch = authHeader.match(/^Bearer\s+(nf_live_[a-zA-Z0-9_-]+)$/)
 
   if (bearerMatch && bearerMatch[1]) {
     try {
