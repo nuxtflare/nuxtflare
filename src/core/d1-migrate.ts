@@ -40,11 +40,16 @@ export async function setupD1Migrate(
     if (shouldAutoMigrate) {
       nuxt.hook("ready", () => {
         const configPath = resolve(nuxt.options.buildDir, "wrangler.json")
-        applyD1Migrations(nuxt.options.rootDir, {
+        const ok = applyD1Migrations(nuxt.options.rootDir, {
           wranglerConfigPath: configPath,
           remote: false,
           label: "Dev auto-check",
         })
+        if (!ok) {
+          logger.error(
+            "[flare] Local D1 auto-migration failed! Check the wrangler error above and run `nf db migrate` (or fix your migration) before continuing.",
+          )
+        }
       })
     }
   }

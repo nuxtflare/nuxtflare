@@ -80,6 +80,12 @@ export const migrate = defineCommand({
       description: "Force override active migration locks without prompt or confirmation",
       default: false,
     },
+    yes: {
+      type: "boolean",
+      alias: "y",
+      description: "Skip confirmation prompt (always enabled automatically for local D1)",
+      default: false,
+    },
     unlock: {
       type: "boolean",
       description: "Release migration lock for target database without running migrations",
@@ -378,10 +384,12 @@ export const migrate = defineCommand({
       console.log(`🚀 [flare] Running: wrangler ${wranglerArgs.join(" ")}`)
       let result: any
       try {
+        const nonInteractive = !args.remote || Boolean(args.yes)
         result = spawnSync(execPath, wranglerArgs, {
           cwd,
           stdio: "inherit",
           shell: process.platform === "win32", // .cmd files require shell:true on Windows
+          env: nonInteractive ? { ...process.env, CI: "true" } : process.env,
         })
       } finally {
         if (lockToken) {

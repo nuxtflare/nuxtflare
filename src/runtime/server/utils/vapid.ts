@@ -26,13 +26,14 @@ function base64UrlDecode(str: string): Uint8Array {
   return bytes
 }
 
-function concatBuffers(...buffers: ArrayBuffer[]): Uint8Array {
-  const totalLen = buffers.reduce((s, b) => s + b.byteLength, 0)
+function concatBuffers(...buffers: Array<ArrayBuffer | Uint8Array>): Uint8Array {
+  const views = buffers.map((b) => (b instanceof Uint8Array ? b : new Uint8Array(b)))
+  const totalLen = views.reduce((s, v) => s + v.byteLength, 0)
   const out = new Uint8Array(totalLen)
   let offset = 0
-  for (const buf of buffers) {
-    out.set(new Uint8Array(buf), offset)
-    offset += buf.byteLength
+  for (const v of views) {
+    out.set(v, offset)
+    offset += v.byteLength
   }
   return out
 }
@@ -52,16 +53,16 @@ export async function generateVapidKeys(): Promise<{ publicKey: string; privateK
 
   // Export public key as raw 65-byte uncompressed point
   const publicKeyRaw = await crypto.subtle.exportKey("raw", keyPair.publicKey)
-  // Export private key as PKCS8 then strip header to get raw 32-byte scalar
-  const privateKeyPkcs8 = await crypto.subtle.exportKey("pkcs8", keyPair.privateKey)
-
-  // For VAPID the private key is typically the raw 32-byte d value.
-  // PKCS8 for P-256 EC key: the last 32 bytes (after a fixed 36-byte header) are the secret scalar.
-  const privateKeyBytes = new Uint8Array(privateKeyPkcs8).slice(-32)
+  // Export private key as JWK so we get the exact 32-byte scalar `d`
+  // (in PKCS8 DER for P-256 the trailing bytes are the public key, not `d`).
+  const privateJwk = (await crypto.subtle.exportKey("jwk", keyPair.privateKey)) as JsonWebKey
+  if (!privateJwk.d) {
+    throw new Error("[flare/vapid] Failed to export VAPID private key scalar")
+  }
 
   return {
     publicKey: base64UrlEncode(publicKeyRaw),
-    privateKey: base64UrlEncode(privateKeyBytes.buffer as ArrayBuffer),
+    privateKey: privateJwk.d,
   }
 }
 
@@ -92,41 +93,22 @@ export async function signVapidHeader(
   )
   const signingInput = `${header}.${payload}`
 
-  // Import private key: reconstruct PKCS8 from raw 32-byte scalar
+  // Import private key via JWK (clean, zero ASN.1/DER bugs in both Node & Workers)
   const privateKeyBytes = base64UrlDecode(privateKey)
   const publicKeyBytes = base64UrlDecode(publicKey)
-
-  // Build PKCS8 DER for P-256 private key
-  // ECPrivateKey (RFC 5915) wrapped in PKCS8 (RFC 5958)
-  const ecPrivateKey = concatBuffers(
-    // ECPrivateKey header: version 1, privateKey octet string
-    new Uint8Array([0x30, 0x77, 0x02, 0x01, 0x01, 0x04, 0x20]).buffer as ArrayBuffer,
-    privateKeyBytes.buffer as ArrayBuffer,
-    // namedCurve OID for P-256 [a0 0a 06 08 2a 86 48 ce 3d 03 01 07]
-    new Uint8Array([0xa0, 0x0a, 0x06, 0x08, 0x2a, 0x86, 0x48, 0xce, 0x3d, 0x03, 0x01, 0x07])
-      .buffer as ArrayBuffer,
-    // publicKey bit string [a1 44 03 42 00 ...]
-    new Uint8Array([0xa1, 0x44, 0x03, 0x42, 0x00]).buffer as ArrayBuffer,
-    publicKeyBytes.buffer as ArrayBuffer,
-  )
-
-  const pkcs8Header = new Uint8Array([
-    // SEQUENCE
-    0x30, 0x81, 0x87,
-    // version 0
-    0x02, 0x01, 0x00,
-    // AlgorithmIdentifier: EC + P-256 OID
-    0x30, 0x13, 0x06, 0x07, 0x2a, 0x86, 0x48, 0xce, 0x3d, 0x02, 0x01, 0x06, 0x08, 0x2a, 0x86, 0x48,
-    0xce, 0x3d, 0x03, 0x01, 0x07,
-    // OCTET STRING wrapping ECPrivateKey
-    0x04, 0x6d,
-  ])
-
-  const pkcs8 = concatBuffers(pkcs8Header.buffer as ArrayBuffer, ecPrivateKey.buffer as ArrayBuffer)
+  if (privateKeyBytes.length !== 32 || publicKeyBytes.length !== 65 || publicKeyBytes[0] !== 0x04) {
+    throw new Error("[flare/vapid] Invalid VAPID P-256 key lengths")
+  }
 
   const signingKey = await crypto.subtle.importKey(
-    "pkcs8",
-    pkcs8.buffer as ArrayBuffer,
+    "jwk",
+    {
+      kty: "EC",
+      crv: "P-256",
+      d: base64UrlEncode(privateKeyBytes),
+      x: base64UrlEncode(publicKeyBytes.subarray(1, 33)),
+      y: base64UrlEncode(publicKeyBytes.subarray(33, 65)),
+    },
     { name: "ECDSA", namedCurve: "P-256" },
     false,
     ["sign"],
@@ -189,19 +171,19 @@ export async function encryptWebPushPayload(
   // salt: 16 random bytes
   const salt = crypto.getRandomValues(new Uint8Array(16))
 
-  // PRK via HKDF-SHA256
+  // PRK via HKDF-SHA256 (draft-ietf-webpush-encryption: info is strictly "Content-Encoding: auth\0")
   const prk = await hkdf(
     authSecret,
     sharedSecret,
-    buildInfo("Content-Encoding: auth\0", new Uint8Array(0), new Uint8Array(0)),
+    new TextEncoder().encode("Content-Encoding: auth\0"),
     32,
   )
 
-  // Content encryption key
+  // Content encryption key (requires "P-256\0" context label per draft-ietf-httpbis-encryption-encoding)
   const cek = await hkdf(
     salt,
     prk,
-    buildInfo("Content-Encoding: aesgcm\0", receiverPublicKeyBytes, senderPublicKey),
+    buildInfo("aesgcm", receiverPublicKeyBytes, senderPublicKey),
     16,
   )
 
@@ -209,7 +191,7 @@ export async function encryptWebPushPayload(
   const nonce = await hkdf(
     salt,
     prk,
-    buildInfo("Content-Encoding: nonce\0", receiverPublicKeyBytes, senderPublicKey),
+    buildInfo("nonce", receiverPublicKeyBytes, senderPublicKey),
     12,
   )
 
@@ -221,9 +203,9 @@ export async function encryptWebPushPayload(
   // Pad plaintext: 2-byte big-endian length prefix + padding
   const paddingLength = 0
   const paddedContent = concatBuffers(
-    encodeUint16BE(paddingLength).buffer as ArrayBuffer,
-    new Uint8Array(paddingLength).buffer as ArrayBuffer,
-    plaintextBytes.buffer as ArrayBuffer,
+    encodeUint16BE(paddingLength),
+    new Uint8Array(paddingLength),
+    plaintextBytes,
   )
 
   const ciphertext = await crypto.subtle.encrypt(
@@ -273,22 +255,18 @@ async function hkdf(
   )
   const counter = new Uint8Array([1])
   const okm = new Uint8Array(
-    await crypto.subtle.sign(
-      "HMAC",
-      prkKey,
-      concatBuffers(info.buffer as ArrayBuffer, counter.buffer as ArrayBuffer) as any,
-    ),
+    await crypto.subtle.sign("HMAC", prkKey, concatBuffers(info, counter) as any),
   )
   return okm.slice(0, length)
 }
 
-function buildInfo(encoding: string, receiverKey: Uint8Array, senderKey: Uint8Array): Uint8Array {
-  const encBytes = new TextEncoder().encode(encoding)
+function buildInfo(type: string, receiverKey: Uint8Array, senderKey: Uint8Array): Uint8Array {
+  const label = new TextEncoder().encode(`Content-Encoding: ${type}\0P-256\0`)
   return concatBuffers(
-    encBytes.buffer as ArrayBuffer,
-    encodeUint16BE(receiverKey.length).buffer as ArrayBuffer,
-    receiverKey.buffer as ArrayBuffer,
-    encodeUint16BE(senderKey.length).buffer as ArrayBuffer,
-    senderKey.buffer as ArrayBuffer,
+    label,
+    encodeUint16BE(receiverKey.length),
+    receiverKey,
+    encodeUint16BE(senderKey.length),
+    senderKey,
   )
 }

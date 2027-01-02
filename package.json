@@ -1,6 +1,6 @@
 {
   "name": "nuxtflare",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Zero-config Cloudflare Edge Platform for Nuxt",
   "keywords": [
     "analytics-engine",
@@ -165,7 +165,7 @@
     "typescript": "^7.0.2",
     "unbuild": "^3.6.1",
     "vite-plus": "catalog:",
-    "vue": "^3.5.48",
+    "vue": "^3.5.49",
     "vue-sfc-transformer": "^0.3.7",
     "vue-tsc": "^3.4.5",
     "yaml": "^2.9.1"

@@ -221,7 +221,7 @@ export function applyD1Migrations(cwd: string, options: ApplyD1MigrationsOptions
     if (options.remote) {
       wranglerArgs.push("--remote")
     } else {
-      wranglerArgs.push("--force", "--local", "--persist-to", resolve(cwd, ".wrangler/state"))
+      wranglerArgs.push("--local", "--persist-to", resolve(cwd, ".wrangler/state"))
     }
 
     const targetLabel = options.remote ? "remote Cloudflare D1" : "local Cloudflare D1"
@@ -233,12 +233,21 @@ export function applyD1Migrations(cwd: string, options: ApplyD1MigrationsOptions
         cwd,
         stdio: "inherit",
         shell: isWindows,
+        env: { ...process.env, CI: "true" },
       })
-      if (result.status !== 0) {
+      if (result.error) {
+        console.error(
+          `❌ [flare] Migration process error for ${dbName}: ${result.error.message || result.error}`,
+        )
+        allSuccess = false
+      } else if (result.status !== 0) {
+        console.error(
+          `❌ [flare] Migration failed for ${dbName} (wrangler exited with code ${result.status}).`,
+        )
         allSuccess = false
       }
     } catch (err: any) {
-      console.warn(`⚠️ [flare] Migration failed for ${dbName}: ${err?.message || err}`)
+      console.error(`❌ [flare] Migration failed for ${dbName}: ${err?.message || err}`)
       allSuccess = false
     }
   }
